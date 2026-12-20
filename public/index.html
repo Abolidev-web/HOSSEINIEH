@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسینیه | ثبت پروژه</title>
+<meta name="description" content="سایت حسینیه — ثبت پروژه و اطلاع‌رسانی خودکار به مدیریت در روبیکا">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕌</text></svg>">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">🕌</span>
+      <span>
+        <strong>حسینیه</strong>
+        <small>خانه‌ای برای خدمت و آبادانی</small>
+      </span>
+    </a>
+    <nav class="main-nav">
+      <a href="#top">خانه</a>
+      <a href="#projects">پروژه‌ها</a>
+      <a href="#register">ثبت پروژه</a>
+      <a href="#rubika">اطلاع‌رسانی روبیکا</a>
+    </nav>
+    <a class="btn btn-gold btn-sm" href="#register">ثبت پروژه جدید</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">ثبت آنلاین پروژه‌ها</span>
+        <h1>هر پروژه‌ای که ثبت شود،<br>فوراً به مدیریت <em>اطلاع داده می‌شود</em></h1>
+        <p class="lead">
+          فرم ثبت پروژه را کامل کنید؛ پروژه شما ذخیره می‌شود و هم‌زمان پیام کامل آن
+          (عنوان، ثبت‌کننده، موبایل، دسته، توضیحات و کد پیگیری) به‌صورت خودکار
+          در بات روبیکای مدیریت ارسال می‌گردد.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#register">➕ ثبت پروژه جدید</a>
+          <a class="btn btn-outline" href="#projects">مشاهده پروژه‌های ثبت‌شده</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong id="statProjects">—</strong>
+            <span>پروژه ثبت‌شده</span>
+          </div>
+          <div class="stat">
+            <strong id="statRubika" class="stat-rubika">در حال بررسی…</strong>
+            <span>وضعیت بات روبیکا</span>
+          </div>
+          <div class="stat">
+            <strong>لحظه‌ای</strong>
+            <span>ارسال اطلاع‌رسانی</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <div class="arch">
+          <div class="arch-inner">
+            <div class="arch-icon">🕌</div>
+            <p class="calligraphy">السَّلامُ عَلَيْكَ يا اَبا عَبْدِاللَّه</p>
+            <p class="arch-sub">ثبت پروژه‌های حسینیه</p>
+            <div class="arch-sep"></div>
+            <p class="arch-note">اطلاع‌رسانی خودکار با بات روبیکا</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>پروژه‌های ثبت‌شده</h2>
+          <p>پروژه‌هایی که از فرم زیر ثبت شده‌اند، اینجا نمایش داده می‌شوند.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" id="refreshProjects" type="button">↻ به‌روزرسانی</button>
+      </div>
+      <div id="projectsGrid" class="projects-grid">
+        <div class="empty">در حال دریافت پروژه‌ها…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Register -->
+  <section id="register" class="section section-alt">
+    <div class="container narrow">
+      <div class="section-head center">
+        <div>
+          <h2>📋 فرم ثبت پروژه</h2>
+          <p>بعد از ثبت، پیام پروژه در روبیکای مدیریت ارسال می‌شود. کد پیگیری را نگه دارید.</p>
+        </div>
+      </div>
+
+      <form id="projectForm" class="card form-card" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span>عنوان پروژه <b>*</b></span>
+            <input name="title" type="text" required placeholder="مثلاً: تعمیر سقف و ایزوگام حسینیه">
+          </label>
+
+          <label class="field">
+            <span>دسته پروژه</span>
+            <select name="category">
+              <option value="">انتخاب کنید…</option>
+              <option>ساختمانی</option>
+              <option>تعمیر و نگهداری</option>
+              <option>فرهنگی و مذهبی</option>
+              <option>تجهیزات</option>
+              <option>خدماتی</option>
+              <option>هیئت و مراسم</option>
+              <option>سایر</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>نام و نام خانوادگی ثبت‌کننده <b>*</b></span>
+            <input name="submitterName" type="text" required placeholder="نام شما">
+          </label>
+
+          <label class="field">
+            <span>شماره موبایل <b>*</b></span>
+            <input name="mobile" type="tel" inputmode="tel" dir="ltr" required placeholder="09xxxxxxxxx">
+            <small>برای تماس مدیریت؛ فقط با 09 شروع شود.</small>
+          </label>
+
+          <label class="field">
+            <span>شهر / محله</span>
+            <input name="city" type="text" placeholder="مثلاً مک‌الن، خیابان …">
+          </label>
+
+          <label class="field">
+            <span>بودجه تقریبی</span>
+            <input name="budget" type="text" placeholder="مثلاً ۵۰ میلیون تومان یا نامشخص">
+          </label>
+
+          <label class="field">
+            <span>تاریخ پیشنهادی شروع</span>
+            <input name="startDate" type="text" placeholder="مثلاً اوایل محرم / ماه آینده">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>توضیحات پروژه <b>*</b></span>
+          <textarea name="description" rows="5" required placeholder="شرح پروژه، محل اجرا، مصالح یا نیروی مورد نیاز، فوریت و هر نکته‌ای که مدیر باید بداند…"></textarea>
+        </label>
+
+        <div id="formError" class="alert alert-error" hidden></div>
+        <div id="formSuccess" class="alert alert-success" hidden></div>
+
+        <button id="submitBtn" class="btn btn-primary btn-block" type="submit">
+          ثبت پروژه و ارسال اطلاع به مدیریت در روبیکا
+        </button>
+        <p class="form-hint">با ثبت پروژه، اطلاعات شما فقط برای پیگیری پروژه استفاده می‌شود.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Rubika activation -->
+  <section id="rubika" class="section">
+    <div class="container narrow">
+      <div class="section-head center">
+        <div>
+          <h2>🤖 فعال‌سازی اطلاع‌رسانی روبیکا برای مدیر</h2>
+          <p>این بخش فقط یک بار انجام می‌شود. بعد از آن هر ثبت پروژه، خودکار پیام می‌شود.</p>
+        </div>
+      </div>
+
+      <ol class="steps card">
+        <li>
+          <strong>۱. بات را در روبیکا باز کنید</strong>
+          <span id="botNameLine">توکن بات روی سرور تنظیم شده است؛ بات را در روبیکا باز کنید و دکمه «شروع» (Start) را بزنید یا «سلام» بفرستید.</span>
+        </li>
+        <li>
+          <strong>۲. چند ثانیه صبر کنید</strong>
+          <span>سایت هر ۶ ثانیه پیام‌های بات را بررسی می‌کند و chat_id شما را به‌صورت خودکار ذخیره می‌کند.</span>
+        </li>
+        <li>
+          <strong>۳. بررسی وضعیت</strong>
+          <span>دکمه زیر را بزنید. اگر نوشته شد «فعال»، از این بعد هر پروژه اینجا ثبت شود، در روبیکای شما پیام می‌آید.</span>
+        </li>
+      </ol>
+
+      <div class="card rubika-status-card">
+        <div class="rubika-status-row">
+          <span class="dot dot-wait" id="rubikaDot"></span>
+          <strong id="rubikaStatusText">در حال بررسی اتصال بات…</strong>
+        </div>
+        <p class="muted" id="rubikaDetail">توکن بات در کد عمومی سایت قرار نگرفته و فقط روی سرور (متغیر محیطی) نگهداری می‌شود.</p>
+        <div class="row-actions">
+          <button class="btn btn-primary" id="checkRubikaBtn" type="button">🔎 بررسی و فعال‌سازی با پیام جدید بات</button>
+          <button class="btn btn-outline" id="testRubikaBtn" type="button">ارسال پیام تست به روبیکای مدیر</button>
+        </div>
+        <div id="rubikaResult" class="alert" hidden></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>🕌 حسینیه — ثبت و پیگیری پروژه‌ها</p>
+    <p class="muted">اطلاع‌رسانی ثبت پروژه با بات روبیکا، به‌صورت خودکار و لحظه‌ای انجام می‌شود.</p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" hidden></div>
+<script src="/app.js" defer></script>
+</body>
+</html>

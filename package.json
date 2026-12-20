@@ -1,0 +1,15 @@
+{
+  "name": "hosseinieh",
+  "version": "1.0.0",
+  "description": "سایت حسینیه با ثبت پروژه و اطلاع‌رسانی خودکار به بات روبیکا",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}
