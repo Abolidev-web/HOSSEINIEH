@@ -892,7 +892,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 14px); }
   .gallery-grid { grid-auto-rows: 140px; gap: 10px; }
   .cal-item { flex-wrap: wrap; gap: 12px; }
   .cal-hijri { order: 4; }
-  .about-media img { height: 300px; }
+  .about-media img { height: auto; }
   .footer-bottom { justify-content: center; text-align: center; }
 }
 
