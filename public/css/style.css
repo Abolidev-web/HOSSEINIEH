@@ -22,9 +22,9 @@
   --radius-sm: 14px;
   --header-h: 76px;
   --transition: 240ms cubic-bezier(.22, .8, .3, 1);
-  /* Typography system: Estedad (display) + Vazirmatn (body) + Amiri (sacred Arabic) */
-  --font-display: 'Estedad', 'Vazirmatn', Tahoma, Arial, sans-serif;
-  --font-body: 'Vazirmatn', 'Estedad', Tahoma, Arial, sans-serif;
+  /* Typography system: Estedad (display) + Noto Naskh Arabic (body) + Amiri (sacred Arabic) */
+  --font-display: 'Estedad', 'Noto Naskh Arabic', Tahoma, Arial, sans-serif;
+  --font-body: 'Noto Naskh Arabic', 'Estedad', Tahoma, Arial, sans-serif;
   --font-arabic: 'Amiri', 'Estedad', serif;
 }
 
@@ -38,10 +38,10 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 16.5px; /* Persian faces run small — slight optical bump for screen reading */
+  font-size: 17.5px; /* Naskh runs small optically — bumped so body text stays comfortable */
   color: var(--ink);
   background: var(--surface-soft);
-  line-height: 1.9; /* Persian script needs generous leading; ascenders/dots must not clip */
+  line-height: 2.05; /* Naskh needs generous leading; ascenders/dots must not clip */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   font-optical-sizing: auto;

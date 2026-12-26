@@ -56,6 +56,16 @@ async function savePage(urlPath, outFile) {
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
 
+  // CSS files reference assets with absolute paths (/fonts/...); rewrite them
+  // under the Pages sub-path so fonts/backgrounds resolve on the project site.
+  for (const file of fs.readdirSync(path.join(DIST, 'css'))) {
+    if (!file.endsWith('.css')) continue;
+    const cssPath = path.join(DIST, 'css', file);
+    const css = fs.readFileSync(cssPath, 'utf8')
+      .replace(/url\((['"]?)\/(?!HOSSEINIEH\/)/g, 'url($1' + PAGES_BASE + '/');
+    fs.writeFileSync(cssPath, css);
+  }
+
   const pages = [
     ['/', 'index.html'],
     ['/about', 'about/index.html'],
