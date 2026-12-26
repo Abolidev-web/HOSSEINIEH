@@ -1,0 +1,17 @@
+# Render Blueprint — one-click deploy of the Hosseinieh server.
+# Dashboard -> New + -> Blueprint -> select this repo -> Apply.
+# ADMIN_PASSWORD is prompted during setup (not stored in the repo);
+# it becomes the first admin account's password (user: admin).
+services:
+  - type: web
+    name: hosseinieh
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_PASSWORD
+        sync: false
