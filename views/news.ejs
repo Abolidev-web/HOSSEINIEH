@@ -1,9 +1,4 @@
 <%
-  function faDate(v) {
-    if (!v) return '';
-    const d = new Date(String(v).replace(' ', 'T'));
-    return isNaN(d.getTime()) ? pd(String(v)) : fd(d);
-  }
 %>
 <section class="page-hero pattern-overlay">
   <div class="container page-hero-inner">
@@ -38,13 +33,12 @@
             <div class="news-card-media">
               <% if (item.category) { %><span class="badge badge-position"><%= item.category %></span><% } %>
               <a href="/news/<%= item.slug %>" aria-label="<%= item.title %>">
-                <img src="<%= item.image || '/assets/images/placeholders/news-1.svg' %>" alt="<%= item.title %>" loading="lazy">
+                <img src="<%= item.image || '/assets/images/news/news-moharram-hourglass.jpg' %>" alt="<%= item.title %>" loading="lazy">
               </a>
             </div>
             <div class="news-card-body">
               <h3 class="news-card-title"><a href="/news/<%= item.slug %>"><%= item.title %></a></h3>
               <p class="news-card-text"><%= item.summary || '' %></p>
-              <div class="meta-line"><span><%= faDate(item.published_at) %></span></div>
               <div class="card-link-row">
                 <a class="section-link" href="/news/<%= item.slug %>">ادامه مطلب <span aria-hidden="true">‹</span></a>
               </div>

@@ -1,9 +1,4 @@
 <%
-  function faDate(v) {
-    if (!v) return '';
-    const d = new Date(String(v).replace(' ', 'T'));
-    return isNaN(d.getTime()) ? pd(String(v)) : fd(d);
-  }
   const paras = String(item.body || item.summary || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
 %>
 <section class="page-hero pattern-overlay">
@@ -16,7 +11,6 @@
     <h1 style="font-size:clamp(1.45rem,4.5vw,2.2rem)"><%= item.title %></h1>
     <div class="meta-line" style="color:#cfe4dc">
       <% if (item.category) { %><span class="badge"><%= item.category %></span><% } %>
-      <span><%= faDate(item.published_at) %></span>
       <% if (item.author) { %><span>نویسنده: <%= item.author %></span><% } %>
       <span>بازدید: <%= pd(item.views || 0) %></span>
     </div>
@@ -53,7 +47,7 @@
             <div class="news-card-media">
               <% if (r.category) { %><span class="badge badge-position"><%= r.category %></span><% } %>
               <a href="/news/<%= r.slug %>" aria-label="<%= r.title %>">
-                <img src="<%= r.image || '/assets/images/placeholders/news-2.svg' %>" alt="<%= r.title %>" loading="lazy">
+                <img src="<%= r.image || '/assets/images/news/news-moharram-hourglass.jpg' %>" alt="<%= r.title %>" loading="lazy">
               </a>
             </div>
             <div class="news-card-body">

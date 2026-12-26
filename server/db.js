@@ -180,14 +180,14 @@ function seed() {
       summary: 'جدول زمان‌بندی مجالس عزاداری دهه اول محرم اعلام شد.',
       body: 'برنامه‌های عزاداری دهه اول محرم‌الحرام امسال با شکوه هرچه تمام‌تر در حسینیه برگزار خواهد شد.\n\nساعت برگزاری مجالس هر شب پس از نماز مغرب و عشا خواهد بود. جزئیات دقیق در بخش «مراسم و مناسبت‌ها» منتشر می‌شود.\n\n(محتوای نمونه — قابل ویرایش در پنل مدیریت)',
       category: 'اطلاعیه',
-      image: '/assets/images/placeholders/news-2.svg'
+      image: '/assets/images/news/news-moharram-hourglass.jpg'
     },
     {
       title: 'اطلاعیه مراسم عید سعید غدیر خم',
       summary: 'مراسم عید سعید غدیر خم در حسینیه برگزار می‌شود.',
       body: 'به اطلاع عزاداران و ارادتمندان اهل‌بیت علیهم‌السلام می‌رساند، مراسم عید سعید غدیر خم در حسینیه حضرت موسی بن جعفر (ع) برگزار خواهد شد.\n\nبرنامه شامل سخنرانی و جشن می‌باشد. حضور تمامی علاقه‌مندان گرامی آزاد و موجب امتنان است.\n\n(محتوای نمونه — قابل ویرایش در پنل مدیریت)',
       category: 'اطلاعیه',
-      image: '/assets/images/placeholders/news-3.svg'
+      image: '/assets/images/news/news-ghadir-hourglass.jpg'
     }
   ];
   const newsIns = db.prepare(`INSERT INTO news(slug, title, summary, body, image, category, published_at, status)
