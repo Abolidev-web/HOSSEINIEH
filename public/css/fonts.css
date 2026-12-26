@@ -7,8 +7,9 @@
         A Persian-designed geometric sans (Amin Abedi), 100–900
         variable weight in ONE file, with a companion کشیدگی (KSHD)
         tradition. Gives headings real character at Black weights.
-     2) Vazirmatn Variable — BODY / UI text. The proven free Persian
-        screen face: best readability on mobile at small sizes.
+     2) Noto Naskh Arabic Variable — BODY / UI text. Classical Naskh with
+        excellent small-size readability on phones and a smaller optical
+        size than Vazirmatn (text no longer feels oversized on mobile).
      3) Amiri — SACRED Arabic text (Qur'an verses, du'a, مناجات).
         Classical Naskh; rendered ~15% larger by CSS to compensate
         for its smaller optical size. Only downloads on pages that
@@ -36,22 +37,22 @@
   unicode-range: U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+329, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
 }
 
-/* ===== 2) Vazirmatn Variable — body face (100–900 in one file) ===== */
+/* ===== 2) Noto Naskh Arabic Variable — body face (400–700 in one file) ===== */
 @font-face {
-  font-family: 'Vazirmatn';
-  src: url('/fonts/vazirmatn-arabic-wght-normal.woff2') format('woff2-variations');
-  font-weight: 100 900;
+  font-family: 'Noto Naskh Arabic';
+  src: url('/fonts/noto-naskh-arabic-arabic-wght-normal.woff2') format('woff2-variations');
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0, U+D, U+20, U+A0, U+60C-60D, U+610-612, U+615, U+61B, U+61F, U+621-63A, U+63D, U+640-658, U+65A-65B, U+660-671, U+674, U+679, U+67C, U+67E, U+681, U+685-686, U+688-689, U+691, U+693, U+695-696, U+698, U+69A, U+6A0-6A1, U+6A4, U+6A9-6AD, U+6AF, U+6B5, U+6BA, U+6BC-6BE, U+6C0-6C3, U+6C6-6D0, U+6D2-6D5, U+6DC-6DE, U+6E9, U+6F0-6F9, U+762-763, U+200C-200E, U+2010-2011, U+FB50-FB51, U+FB56-FB59, U+FB66-FB6D, U+FB7A-FB7D, U+FB88-FB95, U+FB9E-FB9F, U+FBA5, U+FBA7-FBB1, U+FBBF-FBC0, U+FBD3-FBDC, U+FBDE-FBDF, U+FBE2-FBE3, U+FBE8-FBE9, U+FBFC-FBFF, U+FD3E-FD3F, U+FDF2, U+FDFC, U+FE70-FE74, U+FE76-FEFC;
+  unicode-range: U+0, U+D, U+20, U+A0, U+600-6FF, U+750-77F, U+870-88E, U+890-891, U+898-8E1, U+8E3-8FF, U+200C-200E, U+2010, U+204F, U+2E41, U+FB50-FBC2, U+FBD3-FD8F, U+FD92-FDC7, U+FDCF, U+FDF0-FDFF, U+FE70-FE74, U+FE76-FEFC, U+10EFD-10EFF;
 }
 @font-face {
-  font-family: 'Vazirmatn';
-  src: url('/fonts/vazirmatn-latin-wght-normal.woff2') format('woff2-variations');
-  font-weight: 100 900;
+  font-family: 'Noto Naskh Arabic';
+  src: url('/fonts/noto-naskh-arabic-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303, U+309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215, U+FEFF, U+FFFD;
+  unicode-range: U+0, U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B0, U+B4, U+B6-B8, U+BA-BB, U+BF-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212, U+FEFF;
 }
 
 /* ===== 3) Amiri — sacred Arabic (Qur'an / du'a), Regular + Bold ===== */

@@ -24,7 +24,7 @@
   "license": "MIT",
   "optionalDependencies": {
     "@fontsource-variable/estedad": "^6.0.0",
-    "@fontsource-variable/vazirmatn": "^6.0.0",
+    "@fontsource-variable/noto-naskh-arabic": "^6.0.0",
     "@fontsource/amiri": "^6.0.0"
   }
 }
