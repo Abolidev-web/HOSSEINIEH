@@ -178,9 +178,12 @@ function seed() {
   db.exec('COMMIT');
 
   // Default admin (must change password on first login)
-  const hash = bcrypt.hashSync('admin12345', 10);
-  db.prepare('INSERT INTO admins(username, password_hash, full_name, must_change) VALUES(?, ?, ?, 1)')
-    .run('admin', hash, 'مدیر حسینیه');
+  // Initial admin password: ADMIN_PASSWORD env (hosting dashboards) or the
+  // local default, which must be changed on first login.
+  const initialPassword = process.env.ADMIN_PASSWORD || 'admin12345';
+  const hash = bcrypt.hashSync(initialPassword, 10);
+  db.prepare('INSERT INTO admins(username, password_hash, full_name, must_change) VALUES(?, ?, ?, ?)')
+    .run('admin', hash, 'مدیر حسینیه', process.env.ADMIN_PASSWORD ? 0 : 1);
 
   // Sample news
   const newsRows = [
