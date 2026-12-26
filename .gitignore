@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+.package-lock.json
+
+# Database files
+data/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Uploaded user content (generated at runtime)
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local env
+.env
+
+# Static export build output (GitHub Actions)
+dist/

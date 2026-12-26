@@ -1,0 +1,340 @@
+<div class="admin-shell">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="side-brand">
+      <img src="/assets/images/logo-icon.webp?v=1" alt="لوگوی حسینیه" width="52" height="52">
+      <div>
+        <strong>پنل مدیریت</strong>
+        <span>حسینیه حضرت موسی بن جعفر (ع)</span>
+      </div>
+    </div>
+
+    <nav class="side-nav" aria-label="بخش‌های پنل مدیریت">
+      <a href="#dashboard" data-section-link="dashboard" class="is-active">داشبورد</a>
+      <a href="#news" data-section-link="news">اخبار و اطلاعیه‌ها</a>
+      <a href="#ceremonies" data-section-link="ceremonies">مراسم و مناسبت‌ها</a>
+      <a href="#gallery" data-section-link="gallery">گالری تصاویر و ویدئوها</a>
+      <a href="#donations" data-section-link="donations">نذورات و پرداخت‌ها</a>
+      <a href="#contacts" data-section-link="contacts"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-inline-end:6px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>دریافت پیام <span class="side-count hidden" id="unreadBadge">۰</span></a>
+      <a href="#settings" data-section-link="settings">تنظیمات سایت و محتوا</a>
+      <a href="#admins" data-section-link="admins">مدیران سیستم</a>
+      <a href="#security" data-section-link="security">تغییر رمز عبور</a>
+    </nav>
+
+    <div class="side-foot">
+      <a class="btn btn-outline btn-block" href="/" target="_blank" rel="noopener">مشاهده سایت</a>
+      <button class="btn btn-danger btn-block" id="logoutBtn" type="button">خروج از حساب</button>
+    </div>
+  </aside>
+  <div class="side-overlay" id="sideOverlay"></div>
+
+  <!-- Main -->
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <button class="side-toggle" id="sideToggle" type="button" aria-label="باز و بسته کردن منوی پنل">☰</button>
+      <div>
+        <h1 id="pageTitle">داشبورد</h1>
+        <span id="adminWelcome">خوش آمدید، <%= adminName || 'مدیر' %></span>
+      </div>
+      <span class="live-badge">● متصل به پایگاه داده</span>
+    </header>
+
+    <div class="alert alert-error" id="mustChangeAlert" style="margin-bottom:16px">
+      برای امنیت بیشتر، رمز عبور پیش‌فرض را در بخش «تغییر رمز عبور» عوض کنید.
+    </div>
+    <div class="alert" id="adminAlert" role="alert" aria-live="polite" style="margin-bottom:16px"></div>
+
+    <!-- Dashboard -->
+    <section class="admin-section" id="section-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card"><span class="stat-num" id="statNews">۰</span><span>خبر منتشرشده</span></div>
+        <div class="stat-card"><span class="stat-num" id="statCeremonies">۰</span><span>مراسم فعال</span></div>
+        <div class="stat-card"><span class="stat-num" id="statGallery">۰</span><span>مورد در گالری</span></div>
+        <div class="stat-card"><span class="stat-num" id="statContacts">۰</span><span>پیام خوانده‌نشده</span></div>
+      </div>
+
+      <div class="panel-card">
+        <h2>دسترسی سریع</h2>
+        <p class="panel-desc">از اینجا می‌توانید محتوای سایت را مستقیماً در پایگاه داده مدیریت کنید؛ تغییرات بلافاصله در سایت عمومی نمایش داده می‌شوند.</p>
+        <div class="quick-actions">
+          <a class="btn btn-primary" href="#news" data-section-link="news">افزودن خبر جدید</a>
+          <a class="btn btn-primary" href="#ceremonies" data-section-link="ceremonies">افزودن مراسم</a>
+          <a class="btn btn-primary" href="#gallery" data-section-link="gallery">افزودن تصویر / ویدئو</a>
+          <a class="btn btn-gold" href="#donations" data-section-link="donations">ویرایش نذورات</a>
+          <a class="btn btn-outline" href="#settings" data-section-link="settings">تنظیمات و محتوای صفحات</a>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>آخرین پیام‌های تماس</h2>
+        <div id="recentContacts" class="mini-list"><p class="muted">در حال بارگذاری…</p></div>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section class="admin-section hidden" id="section-news">
+      <div class="section-toolbar">
+        <div>
+          <h2>مدیریت اخبار و اطلاعیه‌ها</h2>
+          <p>خبر جدید ثبت کنید یا خبرهای موجود را ویرایش و حذف کنید.</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-toggle-form="newsForm">+ خبر جدید</button>
+      </div>
+
+      <form class="entity-form hidden" id="newsForm">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <div class="field field-full"><label>عنوان خبر *</label><input class="input" name="title" required placeholder="عنوان اطلاعیه"></div>
+          <div class="field"><label>دسته‌بندی</label><input class="input" name="category" placeholder="اطلاعیه / فرهنگی / گزارش"></div>
+          <div class="field"><label>نویسنده</label><input class="input" name="author" placeholder="مدیریت حسینیه"></div>
+          <div class="field field-full"><label>خلاصه خبر</label><textarea class="input" name="summary" rows="2" placeholder="خلاصه کوتاه برای کارت خبر"></textarea></div>
+          <div class="field field-full"><label>متن کامل خبر</label><textarea class="input" name="body" rows="7" placeholder="متن کامل خبر؛ هر پاراگراف با یک خط خالی جدا شود"></textarea></div>
+          <div class="field"><label>تاریخ انتشار</label><input class="input" name="published_at" type="datetime-local"></div>
+          <div class="field"><label>وضعیت</label>
+            <select class="input" name="status"><option value="published">منتشرشده</option><option value="draft">پیش‌نویس</option></select>
+          </div>
+          <div class="field"><label>تصویر خبر (آپلود)</label><input class="input" name="image" type="file" accept="image/*"></div>
+          <div class="field"><label>یا آدرس تصویر</label><input class="input" name="image_url" type="url" dir="ltr" placeholder="https://…"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">ذخیره خبر</button>
+          <button class="btn btn-outline" type="button" data-cancel-form="newsForm">انصراف</button>
+        </div>
+      </form>
+
+      <div class="panel-card"><div id="newsList" class="entity-list"><p class="muted">در حال بارگذاری…</p></div></div>
+    </section>
+
+    <!-- Ceremonies -->
+    <section class="admin-section hidden" id="section-ceremonies">
+      <div class="section-toolbar">
+        <div>
+          <h2>مدیریت مراسم و مناسبت‌ها</h2>
+          <p>برنامه‌های ثابت هفتگی و مراسم مناسبتی را مدیریت کنید.</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-toggle-form="ceremonyForm">+ مراسم جدید</button>
+      </div>
+
+      <form class="entity-form hidden" id="ceremonyForm">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <div class="field field-full"><label>عنوان مراسم *</label><input class="input" name="title" required placeholder="عنوان مراسم"></div>
+          <div class="field"><label>نوع مراسم</label><input class="input" name="type" placeholder="عزاداری / جشن / قرآنی / فرهنگی"></div>
+          <div class="field"><label>تاریخ (اختیاری)</label><input class="input" name="date" placeholder="مثلاً ۱۴۰۵/۰۹/۰۱ یا خالی برای برنامه ثابت"></div>
+          <div class="field"><label>ساعت</label><input class="input" name="time" placeholder="۲۰:۰۰"></div>
+          <div class="field"><label>مکان</label><input class="input" name="location" placeholder="شبستان اصلی"></div>
+          <div class="field field-full"><label>توضیحات مراسم</label><textarea class="input" name="description" rows="3"></textarea></div>
+          <div class="field"><label>تصویر (آپلود)</label><input class="input" name="image" type="file" accept="image/*"></div>
+          <div class="field"><label>یا آدرس تصویر</label><input class="input" name="image_url" type="url" dir="ltr" placeholder="https://…"></div>
+          <label class="check-field"><input type="checkbox" name="recurring"> برنامه ثابت هفتگی</label>
+          <div class="field"><label>وضعیت</label>
+            <select class="input" name="status"><option value="active">فعال</option><option value="inactive">غیرفعال</option></select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">ذخیره مراسم</button>
+          <button class="btn btn-outline" type="button" data-cancel-form="ceremonyForm">انصراف</button>
+        </div>
+      </form>
+
+      <div class="panel-card"><div id="ceremonyList" class="entity-list"><p class="muted">در حال بارگذاری…</p></div></div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="admin-section hidden" id="section-gallery">
+      <div class="section-toolbar">
+        <div>
+          <h2>مدیریت گالری</h2>
+          <p>تصویر آپلود کنید یا ویدئو (فایل مستقیم، یوتیوب و…) با آدرس اضافه کنید.</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-toggle-form="galleryForm">+ افزودن مورد</button>
+      </div>
+
+      <form class="entity-form hidden" id="galleryForm">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <div class="field field-full"><label>عنوان *</label><input class="input" name="title" required></div>
+          <div class="field"><label>نوع</label>
+            <select class="input" name="type" id="galleryType"><option value="image">تصویر</option><option value="video">ویدئو</option></select>
+          </div>
+          <div class="field"><label>ترتیب نمایش</label><input class="input" name="sort_order" type="number" value="0"></div>
+          <div class="field field-full" id="galleryFileWrap"><label>فایل تصویر *</label><input class="input" name="file" type="file" accept="image/*"></div>
+          <div class="field field-full hidden" id="galleryVideoWrap">
+            <label>آدرس ویدئو *</label>
+            <input class="input" name="video_url" type="url" dir="ltr" placeholder="لینک مستقیم mp4 یا یوتیوب">
+            <div class="form-note">برای ویدئوی آپلودی شخصی، ابتدا فایل را در هاست قرار دهید یا از آدرس مستقیم آن استفاده کنید.</div>
+          </div>
+          <div class="field field-full"><label>توضیحات</label><textarea class="input" name="description" rows="2"></textarea></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">ذخیره در گالری</button>
+          <button class="btn btn-outline" type="button" data-cancel-form="galleryForm">انصراف</button>
+        </div>
+      </form>
+
+      <div class="panel-card"><div id="galleryList" class="entity-list"><p class="muted">در حال بارگذاری…</p></div></div>
+    </section>
+
+    <!-- Donations -->
+    <section class="admin-section hidden" id="section-donations">
+      <div class="section-toolbar">
+        <div>
+          <h2>مدیریت نذورات و اطلاعات پرداخت</h2>
+          <p>شماره کارت، حساب، روش‌های پرداخت و تصویر کد QR را ویرایش کنید.</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-toggle-form="donationForm">+ مورد جدید</button>
+      </div>
+
+      <form class="entity-form hidden" id="donationForm">
+        <input type="hidden" name="id">
+        <div class="form-grid">
+          <div class="field field-full"><label>عنوان *</label><input class="input" name="title" required placeholder="مثلاً کمک به هزینه‌های جاری"></div>
+          <div class="field field-full"><label>توضیحات</label><textarea class="input" name="description" rows="2"></textarea></div>
+          <div class="field field-full"><label>شماره کارت / حساب</label><textarea class="input" name="account_info" rows="2" placeholder="شماره کارت یا شبا"></textarea></div>
+          <div class="field field-full">
+            <label>روش‌های پرداخت</label>
+            <textarea class="input" name="payment_methods" rows="4" placeholder='هر روش در یک خط؛ نمونه: کارت به کارت: ۶۰۲۳-…' dir="rtl"></textarea>
+            <div class="form-note">هر روش را در یک خط بنویسید: «عنوان: مقدار». همچنین قالب JSON مثل [{"name":"کارت","value":"…"}] نیز پشتیبانی می‌شود.</div>
+          </div>
+          <div class="field"><label>تصویر QR (آپلود)</label><input class="input" name="qr" type="file" accept="image/*"></div>
+          <div class="field"><label>یا آدرس QR</label><input class="input" name="qr_url" type="url" dir="ltr" placeholder="https://…"></div>
+          <div class="field"><label>ترتیب نمایش</label><input class="input" name="sort_order" type="number" value="0"></div>
+          <label class="check-field"><input type="checkbox" name="active" checked> فعال و قابل نمایش در سایت</label>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-gold" type="submit">ذخیره اطلاعات پرداخت</button>
+          <button class="btn btn-outline" type="button" data-cancel-form="donationForm">انصراف</button>
+        </div>
+      </form>
+
+      <div class="panel-card"><div id="donationList" class="entity-list"><p class="muted">در حال بارگذاری…</p></div></div>
+    </section>
+
+    <!-- Contacts -->
+    <section class="admin-section hidden" id="section-contacts">
+      <div class="section-toolbar">
+        <div>
+          <h2>دریافت پیام</h2>
+          <p>پیام‌هایی که از فرم تماس صفحهٔ «ارتباط با ما» ارسال می‌شوند، مستقیم اینجا می‌آیند.</p>
+        </div>
+        <button class="btn btn-outline" type="button" id="reloadContacts">نوسازی</button>
+      </div>
+      <div class="panel-card"><div id="contactList" class="entity-list"><p class="muted">در حال بارگذاری…</p></div></div>
+    </section>
+
+    <!-- Settings -->
+    <section class="admin-section hidden" id="section-settings">
+      <div class="section-toolbar">
+        <div>
+          <h2>تنظیمات سایت و محتوای صفحات</h2>
+          <p>نام سایت، اطلاعات تماس، متن صفحات و سئو از اینجا ویرایش می‌شود.</p>
+        </div>
+      </div>
+
+      <form id="settingsForm" class="panel-card">
+        <h3 class="settings-group-title">اطلاعات کلی</h3>
+        <div class="form-grid">
+          <div class="field"><label>نام حسینیه</label><input class="input" name="site_name"></div>
+          <div class="field"><label>سال تأسیس</label><input class="input" name="founding_year"></div>
+          <div class="field"><label>موقعیت</label><input class="input" name="location"></div>
+          <div class="field"><label>شعار / معرفی کوتاه</label><input class="input" name="motto"></div>
+          <div class="field field-full"><label>عنوان اصلی صفحه خانه</label><input class="input" name="hero_title"></div>
+          <div class="field field-full"><label>زیرعنوان صفحه خانه</label><textarea class="input" name="hero_subtitle" rows="2"></textarea></div>
+          <div class="field"><label>متن دکمه اصلی</label><input class="input" name="hero_cta_primary"></div>
+          <div class="field"><label>متن دکمه دوم</label><input class="input" name="hero_cta_secondary"></div>
+        </div>
+
+        <h3 class="settings-group-title">صفحه درباره ما</h3>
+        <div class="form-grid">
+          <div class="field field-full"><label>معرفی کوتاه</label><textarea class="input" name="about_intro" rows="3"></textarea></div>
+          <div class="field field-full"><label>تاریخچه</label><textarea class="input" name="about_history" rows="6"></textarea></div>
+          <div class="field field-full"><label>رسالت حسینیه</label><textarea class="input" name="about_mission" rows="3"></textarea></div>
+        </div>
+
+        <h3 class="settings-group-title">اطلاعات تماس</h3>
+        <div class="form-grid">
+          <div class="field"><label>تلفن</label><input class="input" name="contact_phone"></div>
+          <div class="field field-full"><label>نشانی</label><input class="input" name="contact_address"></div>
+          <div class="field"><label>ایتا</label><input class="input" name="contact_eitaa" dir="ltr" placeholder="https://eitaa.com/..."></div>
+          <div class="field"><label>روبیکا</label><input class="input" name="contact_rubika" dir="ltr" placeholder="https://rubika.ir/..."></div>
+          <div class="field field-full"><label>آدرس نقشه (Google Maps)</label><input class="input" name="contact_map_url" dir="ltr" placeholder="https://maps.google.com/…"></div>
+        </div>
+
+        <h3 class="settings-group-title">نذورات و فوتر</h3>
+        <div class="form-grid">
+          <div class="field field-full"><label>متن معرفی بخش نذورات</label><textarea class="input" name="donation_intro" rows="3"></textarea></div>
+          <div class="field field-full"><label>متن فوتر</label><textarea class="input" name="footer_about" rows="2"></textarea></div>
+        </div>
+
+        <h3 class="settings-group-title">سئو</h3>
+        <div class="form-grid">
+          <div class="field field-full"><label>عنوان سئو</label><input class="input" name="seo_title"></div>
+          <div class="field field-full"><label>توضیحات سئو</label><textarea class="input" name="seo_description" rows="2"></textarea></div>
+          <div class="field field-full"><label>کلیدواژه‌ها</label><input class="input" name="seo_keywords"></div>
+          <div class="field field-full"><label>آدرس اصلی سایت (برای Sitemap)</label><input class="input" name="site_url" dir="ltr" placeholder="https://your-domain.ir"></div>
+        </div>
+
+        <div class="form-actions" style="margin-top:18px">
+          <button class="btn btn-primary" type="submit">ذخیره همه تنظیمات</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Admins -->
+    <section class="admin-section hidden" id="section-admins">
+      <div class="section-toolbar">
+        <div>
+          <h2>مدیران سیستم</h2>
+          <p>حساب‌های دسترسی به پنل مدیریت را مدیریت کنید.</p>
+        </div>
+      </div>
+
+      <form class="entity-form" id="adminCreateForm">
+        <h3 style="margin:0 0 14px">افزودن مدیر جدید</h3>
+        <div class="form-grid">
+          <div class="field"><label>نام کاربری *</label><input class="input" name="username" required autocomplete="off"></div>
+          <div class="field"><label>نام کامل</label><input class="input" name="full_name"></div>
+          <div class="field"><label>رمز عبور *</label><input class="input" name="password" type="password" required autocomplete="new-password"></div>
+        </div>
+        <div class="form-actions"><button class="btn btn-primary" type="submit">ایجاد حساب مدیر</button></div>
+      </form>
+
+      <form class="entity-form hidden" id="adminEditForm">
+        <input type="hidden" name="id">
+        <h3 style="margin:0 0 14px">ویرایش مدیر</h3>
+        <div class="form-grid">
+          <div class="field"><label>نام کاربری *</label><input class="input" name="username" required autocomplete="off"></div>
+          <div class="field"><label>نام کامل</label><input class="input" name="full_name"></div>
+          <div class="field"><label>رمز عبور جدید (خالی = بدون تغییر)</label><input class="input" name="password" type="password" autocomplete="new-password"></div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">ذخیره تغییرات</button>
+          <button class="btn btn-outline" type="button" data-cancel-form="adminEditForm">انصراف</button>
+        </div>
+      </form>
+
+      <div class="panel-card"><div id="adminList" class="entity-list"><p class="muted">در حال بارگذاری…</p></div></div>
+    </section>
+
+    <!-- Security -->
+    <section class="admin-section hidden" id="section-security">
+      <div class="section-toolbar">
+        <div>
+          <h2>امنیت حساب</h2>
+          <p>رمز عبور حساب جاری خود را تغییر دهید.</p>
+        </div>
+      </div>
+      <form class="panel-card" id="changePasswordForm">
+        <div class="form-grid">
+          <div class="field"><label>رمز عبور فعلی *</label><input class="input" name="current" type="password" required autocomplete="current-password"></div>
+          <div class="field"><label>رمز عبور جدید *</label><input class="input" name="next" type="password" required autocomplete="new-password"></div>
+          <div class="field"><label>تکرار رمز عبور جدید *</label><input class="input" name="confirm" type="password" required autocomplete="new-password"></div>
+        </div>
+        <div class="form-note">رمز عبور باید دست‌کم ۶ کاراکتر باشد.</div>
+        <div class="form-actions" style="margin-top:16px"><button class="btn btn-primary" type="submit">تغییر رمز عبور</button></div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>

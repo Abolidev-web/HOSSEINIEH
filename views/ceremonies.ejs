@@ -1,0 +1,66 @@
+<section class="page-hero pattern-overlay">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a><span class="sep">/</span><span aria-current="page">مراسم و مناسبت‌های مذهبی</span>
+    </nav>
+    <h1>مراسم و مناسبت‌های مذهبی</h1>
+    <p>برنامه‌های ثابت هفتگی و مراسم مناسبتی حسینیه؛ زمان و مکان هر برنامه در ادامه آمده است.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <% if (types && types.length) { %>
+      <div class="filter-bar reveal" role="navigation" aria-label="فیلتر نوع مراسم">
+        <a class="filter-chip<%= !activeType ? ' is-active' : '' %>" href="/ceremonies">همه برنامه‌ها</a>
+        <% types.forEach(function(t) { %>
+          <a class="filter-chip<%= activeType === t ? ' is-active' : '' %>" href="/ceremonies?type=<%= encodeURIComponent(t) %>"><%= t %></a>
+        <% }); %>
+      </div>
+    <% } %>
+
+    <% if (ceremonies && ceremonies.length) { %>
+      <div class="ceremony-list">
+        <% ceremonies.forEach(function(c, idx) { %>
+          <article class="ceremony-card reveal reveal-delay-<%= idx % 3 %>">
+            <div class="ceremony-datebox" aria-hidden="true">
+              <% if (c.recurring) { %>
+                <span class="day">✦</span><span class="rest">برنامه ثابت<br>هفتگی</span>
+              <% } else if (c.date) { %>
+                <span class="day" style="font-size:1rem;line-height:1.6"><%= pd(c.date) %></span><span class="rest">تاریخ مراسم</span>
+              <% } else { %>
+                <span class="day">✦</span><span class="rest">اعلام می‌شود</span>
+              <% } %>
+            </div>
+            <div class="ceremony-body">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
+                <h3 style="margin:0"><%= c.title %></h3>
+                <% if (c.type) { %><span class="badge"><%= c.type %></span><% } %>
+              </div>
+              <% if (c.description) { %><p><%= c.description %></p><% } %>
+              <div class="chip-row" style="margin-top:8px">
+                <% if (c.time) { %><span class="chip"><svg width="13" height="13" aria-hidden="true"><use href="#i-clock"/></svg> ساعت <%= pd(c.time) %></span><% } %>
+                <% if (c.location) { %><span class="chip"><svg width="13" height="13" aria-hidden="true"><use href="#i-pin"/></svg> <%= c.location %></span><% } %>
+                <% if (!c.recurring && c.date) { %><span class="chip"><svg width="13" height="13" aria-hidden="true"><use href="#i-calendar"/></svg> <%= pd(c.date) %></span><% } %>
+                <span class="chip"><svg width="13" height="13" aria-hidden="true"><use href="#i-pin"/></svg> حسینیه حضرت موسی بن جعفر (ع)</span>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state reveal"><span class="big">✦</span>برنامه‌ای برای نمایش وجود ندارد.</div>
+    <% } %>
+
+    <div class="cta-band pattern-overlay reveal" style="margin-top:34px">
+      <div style="position:relative;z-index:1">
+        <h2>پیشنهاد یا اطلاع‌رسانی برنامه دارید؟</h2>
+        <p>برای هماهنگی برگزاری مراسم، سخنرانی یا برنامه‌های فرهنگی با دفتر حسینیه در تماس باشید.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="/contact">ارسال پیام</a>
+          <a class="btn btn-light" href="/news">آخرین اطلاعیه‌ها</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

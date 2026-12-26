@@ -1,0 +1,209 @@
+<%
+  const siteName = settings.site_name || 'حسینیه حضرت موسی بن جعفر (ع)';
+  const pageTitle = (typeof title !== 'undefined' && title) ? (title + ' | ' + siteName) : (settings.seo_title || siteName);
+  const metaDesc = (typeof description !== 'undefined' && description) ? description : (settings.seo_description || '');
+  const isActive = (key) => (typeof activeNav !== 'undefined' && activeNav === key) ? ' is-active' : '';
+%>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= pageTitle %></title>
+  <meta name="description" content="<%= metaDesc %>">
+  <% if (settings.seo_keywords) { %><meta name="keywords" content="<%= settings.seo_keywords %>"><% } %>
+  <meta name="author" content="<%= siteName %>">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#073f36">
+  <% if (typeof canonical !== 'undefined' && canonical) { %><link rel="canonical" href="<%= canonical %>"><% } %>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="<%= pageTitle %>">
+  <meta property="og:description" content="<%= metaDesc %>">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:image" content="/assets/images/placeholders/news-1.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/webp" href="/assets/images/logo-icon.webp?v=1">
+  <link rel="apple-touch-icon" href="/assets/images/logo-icon.webp?v=1">
+  <link rel="preload" href="/fonts/estedad-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/vazirmatn-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css?v=2">
+  <link rel="stylesheet" href="/css/style.css?v=8">
+</head>
+<body>
+  <a class="skip-link" href="#main">پرش به محتوای اصلی</a>
+
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9L21 9.3l-5.3 4.5 1.7 6.7L12 16.9l-5.4 3.6 1.7-6.7L3 9.3l6.6-.4L12 2z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  </svg>
+
+  <header class="site-header" id="siteHeader">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <span class="topbar-item">
+          <svg width="15" height="15" aria-hidden="true"><use href="#i-pin"/></svg>
+          <%= settings.location || 'سادات سیوجان' %>
+        </span>
+        <span class="topbar-item">
+          <span class="dot" aria-hidden="true"></span>
+          تأسیس <%= pd(settings.founding_year || '۱۳۲۰') %>
+          <span class="dot" aria-hidden="true"></span>
+          <%= jd %>
+        </span>
+      </div>
+    </div>
+
+    <div class="container header-main">
+      <a class="brand" href="/" data-tilt data-tilt-strength="6" aria-label="<%= siteName %> - صفحه اصلی">
+        <img class="brand-logo" src="/assets/images/logo-icon.webp?v=1" alt="لوگوی حسینیه" width="56" height="56">
+        <span class="brand-text">
+          <span class="brand-name"><%= siteName %></span>
+          <span class="brand-sub"><%= settings.location || '' %> • از سال <%= pd(settings.founding_year || '۱۳۲۰') %></span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="ناوبری اصلی">
+        <% nav.forEach(function(item){ %>
+          <a class="nav-link<%= isActive(item.key) %>" href="<%= item.href %>"<%= (typeof activeNav !== 'undefined' && activeNav === item.key) ? ' aria-current="page"' : '' %>><%= item.label %></a>
+        <% }); %>
+      </nav>
+
+      <div class="header-actions">
+        <a class="admin-link" href="/admin/login">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-lock"/></svg>
+          ورود مدیر
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="mobileNav">
+          <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile navigation drawer -->
+  <div class="nav-overlay" id="navOverlay"></div>
+  <aside class="mobile-nav" id="mobileNav" aria-label="منوی موبایل">
+    <div class="mobile-nav-head">
+      <a class="brand" href="/" data-tilt data-tilt-strength="6">
+        <img class="brand-logo" src="/assets/images/logo-icon.webp?v=1" alt="" width="48" height="48">
+        <span class="brand-text">
+          <span class="brand-name"><%= siteName %></span>
+          <span class="brand-sub">سادات سیوجان • ۱۳۲۰</span>
+        </span>
+      </a>
+      <button class="mobile-close" id="mobileClose" type="button" aria-label="بستن منو">×</button>
+    </div>
+    <ul class="mobile-links">
+      <% nav.forEach(function(item){ %>
+        <li>
+          <a class="<%= isActive(item.key) %>" href="<%= item.href %>"<%= (typeof activeNav !== 'undefined' && activeNav === item.key) ? ' aria-current="page"' : '' %>>
+            <%= item.label %>
+            <span aria-hidden="true">‹</span>
+          </a>
+        </li>
+      <% }); %>
+    </ul>
+    <div class="mobile-nav-foot">
+      <% if (settings.contact_phone) { %><a href="<%= phoneHref(settings.contact_phone) %>">تلفن: <span dir="ltr"><%= settings.contact_phone %></span></a><% } %>
+      <% if (settings.contact_address) { %><span><%= settings.contact_address %></span><% } %>
+      <a class="btn btn-gold btn-sm" href="/admin/login" style="margin-top:8px">
+        <svg width="15" height="15" aria-hidden="true"><use href="#i-lock"/></svg>
+        ورود به پنل مدیریت
+      </a>
+    </div>
+  </aside>
+
+  <main id="main">
+    <%- body %>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" data-tilt data-tilt-strength="6">
+          <img class="brand-logo" src="/assets/images/logo-icon.webp?v=1" alt="لوگوی حسینیه" width="56" height="56">
+          <span class="brand-text">
+            <span class="brand-name"><%= siteName %></span>
+            <span class="brand-sub"><%= settings.location || '' %> • از سال <%= pd(settings.founding_year || '۱۳۲۰') %></span>
+          </span>
+        </a>
+        <p class="footer-about"><%= settings.footer_about || settings.about_intro || '' %></p>
+        <div class="social-row">
+          <% if (settings.contact_eitaa) { %><a class="social-chip" href="<%= settings.contact_eitaa %>" target="_blank" rel="noopener"><svg width="15" height="15" aria-hidden="true"><use href="#i-send"/></svg> ایتا</a><% } %>
+          <% if (settings.contact_rubika) { %><a class="social-chip" href="<%= settings.contact_rubika %>" target="_blank" rel="noopener">روبیکا</a><% } %>
+          <a class="social-chip" href="/admin/login"><svg width="14" height="14" aria-hidden="true"><use href="#i-lock"/></svg> پنل مدیریت</a>
+        </div>
+      </div>
+
+      <nav aria-label="دسترسی سریع">
+        <h3 class="footer-title">دسترسی سریع</h3>
+        <ul class="footer-links">
+          <% nav.slice(0, 5).forEach(function(item){ %><li><a href="<%= item.href %>"><%= item.label %></a></li><% }); %>
+        </ul>
+      </nav>
+
+      <nav aria-label="خدمات و بخش‌ها">
+        <h3 class="footer-title">بخش‌های سایت</h3>
+        <ul class="footer-links">
+          <li><a href="/ceremonies">مراسم و مناسبت‌ها</a></li>
+          <li><a href="/donations">نذورات و کمک‌های مردمی</a></li>
+          <li><a href="/gallery">گالری تصاویر و ویدئوها</a></li>
+          <li><a href="/news">اخبار و اطلاعیه‌ها</a></li>
+          <li><a href="/contact">ارسال پیام و پیشنهاد</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3 class="footer-title">تماس با حسینیه</h3>
+        <div class="footer-contact">
+          <% if (settings.contact_address) { %><span><%= settings.contact_address %></span><% } %>
+          <% if (settings.contact_phone) { %><a href="<%= phoneHref(settings.contact_phone) %>">تلفن: <span dir="ltr"><%= settings.contact_phone %></span></a><% } %>
+          <span><%= settings.location || '' %> • تأسیس <%= pd(settings.founding_year || '۱۳۲۰') %></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <%= pd(jy) %> <%= siteName %> — تمامی حقوق محفوظ است.</span>
+        <span>ساخته‌شده با احترام به ساحت اهل‌بیت علیهم‌السلام</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="نمایش تمام‌صفحه گالری" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span class="lightbox-title" id="lightboxTitle"></span>
+        <span class="lightbox-nav">
+          <button class="lightbox-btn" id="lightboxPrev" type="button" aria-label="تصویر قبلی">‹</button>
+          <button class="lightbox-btn" id="lightboxNext" type="button" aria-label="تصویر بعدی">›</button>
+          <button class="lightbox-btn" id="lightboxClose" type="button" aria-label="بستن">×</button>
+        </span>
+      </div>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+    </div>
+  </div>
+
+  <button class="back-to-top" id="backToTop" type="button" aria-label="بازگشت به بالای صفحه">
+    <svg width="20" height="20" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <script src="/js/main.js?v=2" defer></script>
+</body>
+</html>

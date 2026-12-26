@@ -1,0 +1,62 @@
+<%
+  function faDate(v) {
+    if (!v) return '';
+    const d = new Date(String(v).replace(' ', 'T'));
+    return isNaN(d.getTime()) ? pd(String(v)) : fd(d);
+  }
+%>
+<section class="page-hero pattern-overlay">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a><span class="sep">/</span><span aria-current="page">اخبار و اطلاعیه‌ها</span>
+    </nav>
+    <h1>اخبار و اطلاعیه‌ها</h1>
+    <p>تازه‌ترین اطلاعیه‌ها، گزارش‌ها و برنامه‌های حسینیه حضرت موسی بن جعفر (ع)</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form class="search-bar reveal" method="get" action="/news" role="search">
+      <label class="sr-only" for="newsSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">جست‌وجو در اخبار</label>
+      <input class="input" id="newsSearch" name="q" type="search" placeholder="جست‌وجو در عنوان یا متن خبر…" value="<%= q || '' %>" autocomplete="off">
+      <button class="btn btn-primary" type="submit">
+        <svg width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg>
+        جست‌وجو
+      </button>
+      <% if (q) { %><a class="btn btn-outline" href="/news">حذف فیلتر</a><% } %>
+    </form>
+
+    <% if (q) { %>
+      <p style="color:var(--muted);margin:0 0 18px">نتایج جست‌وجو برای «<strong><%= q %></strong>» — <%= pd(news.length) %> مورد یافت شد.</p>
+    <% } %>
+
+    <% if (news && news.length) { %>
+      <div class="cards-grid cols-3">
+        <% news.forEach(function(item, idx) { %>
+          <article class="news-card reveal reveal-delay-<%= idx % 3 %>">
+            <div class="news-card-media">
+              <% if (item.category) { %><span class="badge badge-position"><%= item.category %></span><% } %>
+              <a href="/news/<%= item.slug %>" aria-label="<%= item.title %>">
+                <img src="<%= item.image || '/assets/images/placeholders/news-1.svg' %>" alt="<%= item.title %>" loading="lazy">
+              </a>
+            </div>
+            <div class="news-card-body">
+              <h3 class="news-card-title"><a href="/news/<%= item.slug %>"><%= item.title %></a></h3>
+              <p class="news-card-text"><%= item.summary || '' %></p>
+              <div class="meta-line"><span><%= faDate(item.published_at) %></span></div>
+              <div class="card-link-row">
+                <a class="section-link" href="/news/<%= item.slug %>">ادامه مطلب <span aria-hidden="true">‹</span></a>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state reveal">
+        <span class="big">✦</span>
+        <%= q ? 'خبری با این عبارت یافت نشد. عبارت دیگری را امتحان کنید.' : 'در حال حاضر خبری منتشر نشده است.' %>
+      </div>
+    <% } %>
+  </div>
+</section>
