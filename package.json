@@ -1,0 +1,23 @@
+{
+  "name": "hosseinieh-musa-bin-jafar",
+  "version": "1.0.0",
+  "description": "وب‌سایت رسمی حسینیه حضرت موسی بن جعفر (ع) — سادات سیوجان",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "vendor": "node scripts/vendor.js",
+    "seed:reset": "node scripts/reset-db.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "compression": "^1.7.5",
+    "express": "^4.21.2",
+    "multer": "^2.5.0",
+    "three": "^0.171.0"
+  },
+  "devDependencies": {
+    "vazirmatn": "^33.0.3"
+  }
+}

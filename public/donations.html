@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نذورات و کمک‌های مردمی | حسینیه حضرت موسی‌بن‌جعفر (ع)</title>
+  <meta name="description" content="نذورات و کمک‌های مردمی به حسینیه حضرت موسی‌بن‌جعفر (ع) در سادات سیوجان؛ اطلاعات پرداخت، انواع نذورات و مبالغ پیشنهادی.">
+  <meta property="og:title" content="نذورات و کمک‌های مردمی | حسینیه حضرت موسی‌بن‌جعفر (ع)">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/img/og-image.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="/">صفحه اصلی</a> / نذورات و کمک‌های مردمی</div>
+        <h1>نذورات و کمک‌های مردمی</h1>
+        <p>با نذورات و کمک‌های خود، در آبادانی و خدمت‌رسانی حسینیه سهیم شوید</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <div class="donation-card">
+              <h3>اطلاعات پرداخت</h3>
+              <div class="donation-row">
+                <span class="lbl">نام صاحب حساب</span>
+                <span class="val" id="donationName" style="direction:rtl">—</span>
+              </div>
+              <div class="donation-row">
+                <span class="lbl">بانک</span>
+                <span class="val" id="donationBank" style="direction:rtl">—</span>
+              </div>
+              <div class="donation-row">
+                <span class="lbl">شماره کارت</span>
+                <span class="val" id="donationCard">—</span>
+                <button class="copy-btn" data-copy="donationCard">کپی</button>
+              </div>
+              <div class="donation-row">
+                <span class="lbl">شماره شبا</span>
+                <span class="val" id="donationIban">—</span>
+                <button class="copy-btn" data-copy="donationIban">کپی</button>
+              </div>
+              <p id="donationNote" style="position:relative;font-size:0.85rem;color:rgba(247,239,217,0.75);margin:14px 0 0"></p>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <div class="form-card">
+              <h3 style="color:var(--green-800)">انتخاب مبلغ نذورات</h3>
+              <div class="amount-chips" id="amountChips"></div>
+              <div class="field">
+                <label for="customAmount">مبلغ دلخواه (تومان)</label>
+                <input type="number" id="customAmount" min="0" step="1000" placeholder="مثلاً ۵۰۰۰۰">
+              </div>
+              <a class="btn btn-gold btn-block" id="payLink" href="/donations">پرداخت نذورات</a>
+              <p class="hint" style="text-align:center;margin-top:12px">پس از پرداخت، رسید را برای ثبت نذورات خود نگه دارید.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">انواع نذورات</span>
+          <h2>نذورات پذیرفته‌شده</h2>
+          <div class="divider"><i></i></div>
+        </div>
+        <div class="form-card reveal" style="max-width:680px;margin:0 auto">
+          <ul class="nazr-list" id="nazrList"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/pages/donations.js"></script>
+</body>
+</html>

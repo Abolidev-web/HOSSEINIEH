@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="سبحة و دعاء">
+  <defs>
+    <radialGradient id="fabric" cx="0.4" cy="0.35" r="0.9">
+      <stop offset="0" stop-color="#0f5c46"/>
+      <stop offset="1" stop-color="#04150f"/>
+    </radialGradient>
+    <radialGradient id="bead" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#e7d193"/>
+      <stop offset="1" stop-color="#a8862c"/>
+    </radialGradient>
+    <linearGradient id="cord" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9a227"/>
+      <stop offset="1" stop-color="#8a6d1f"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#fabric)"/>
+  <g stroke="#e7d193" stroke-width="1" opacity="0.08">
+    <path d="M-50 250 C200 180 500 320 850 240"/>
+    <path d="M-50 420 C220 350 520 480 850 400"/>
+    <path d="M-50 590 C240 520 540 640 850 570"/>
+    <path d="M-50 760 C260 690 560 800 850 740"/>
+  </g>
+  <ellipse cx="400" cy="470" rx="230" ry="190" fill="none" stroke="url(#cord)" stroke-width="6"/>
+  <g fill="url(#bead)" stroke="#8a6d1f" stroke-width="1">
+    <circle cx="400" cy="282" r="26"/><circle cx="492" cy="304" r="26"/><circle cx="560" cy="366" r="26"/>
+    <circle cx="594" cy="452" r="26"/><circle cx="586" cy="546" r="26"/><circle cx="536" cy="622" r="26"/>
+    <circle cx="452" cy="664" r="26"/><circle cx="356" cy="662" r="26"/><circle cx="276" cy="614" r="26"/>
+    <circle cx="232" cy="534" r="26"/><circle cx="230" cy="438" r="26"/><circle cx="272" cy="352" r="26"/>
+    <circle cx="336" cy="302" r="26"/>
+  </g>
+  <g fill="#f7efd9" opacity="0.55">
+    <circle cx="392" cy="274" r="6"/><circle cx="484" cy="296" r="6"/><circle cx="552" cy="358" r="6"/>
+    <circle cx="586" cy="444" r="6"/><circle cx="578" cy="538" r="6"/><circle cx="528" cy="614" r="6"/>
+    <circle cx="444" cy="656" r="6"/><circle cx="348" cy="654" r="6"/><circle cx="268" cy="606" r="6"/>
+    <circle cx="224" cy="526" r="6"/><circle cx="222" cy="430" r="6"/><circle cx="264" cy="344" r="6"/>
+    <circle cx="328" cy="294" r="6"/>
+  </g>
+  <circle cx="400" cy="470" r="34" fill="url(#bead)" stroke="#8a6d1f"/>
+  <circle cx="390" cy="460" r="7" fill="#f7efd9" opacity="0.6"/>
+  <g stroke="url(#cord)" stroke-width="5" fill="none">
+    <path d="M400 470 C420 540 470 580 480 660"/>
+  </g>
+  <path d="M480 660 L452 780 M480 660 L480 790 M480 660 L508 780" stroke="url(#cord)" stroke-width="5" stroke-linecap="round"/>
+  <ellipse cx="400" cy="920" rx="280" ry="14" fill="#04150f" opacity="0.6"/>
+</svg>

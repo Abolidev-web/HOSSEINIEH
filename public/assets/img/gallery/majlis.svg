@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="صحن و گردهمایی حسینیه">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d4735"/>
+      <stop offset="1" stop-color="#04150f"/>
+    </linearGradient>
+    <radialGradient id="chandelier" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e7d193" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#e7d193" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold6" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7d193"/>
+      <stop offset="1" stop-color="#c9a227"/>
+    </linearGradient>
+    <pattern id="carpet" width="80" height="80" patternUnits="userSpaceOnUse" fill="none" stroke="#c9a227" stroke-opacity="0.35" stroke-width="1.2">
+      <rect x="24" y="24" width="32" height="32"/>
+      <rect x="24" y="24" width="32" height="32" transform="rotate(45 40 40)"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg6)"/>
+  <g fill="none" stroke="url(#gold6)" stroke-width="3" opacity="0.95">
+    <path d="M90 800 L90 420 C90 300 150 220 230 220 C310 220 370 300 370 420 L370 800"/>
+    <path d="M430 800 L430 420 C430 300 490 220 570 220 C650 220 710 300 710 420 L710 800"/>
+  </g>
+  <g fill="#04150f" opacity="0.85">
+    <path d="M90 800 L90 420 C90 300 150 220 230 220 C310 220 370 300 370 420 L370 800 Z"/>
+    <path d="M430 800 L430 420 C430 300 490 220 570 220 C650 220 710 300 710 420 L710 800 Z"/>
+  </g>
+  <g fill="none" stroke="#c9a227" stroke-width="1.4" opacity="0.5">
+    <path d="M120 800 L120 430 C120 320 172 250 230 250 C288 250 340 320 340 430 L340 800"/>
+    <path d="M460 800 L460 430 C460 320 512 250 570 250 C628 250 680 320 680 430 L680 800"/>
+  </g>
+  <circle cx="400" cy="330" r="150" fill="url(#chandelier)"/>
+  <line x1="400" y1="0" x2="400" y2="180" stroke="#c9a227" stroke-width="2.4"/>
+  <g stroke="url(#gold6)" stroke-width="2.6" fill="#0a3527">
+    <path d="M372 180 L428 180 L444 268 L356 268 Z"/>
+    <path d="M384 268 L416 268 L424 330 L376 330 Z"/>
+  </g>
+  <g fill="#e7d193" opacity="0.9">
+    <circle cx="400" cy="224" r="9"/><circle cx="400" cy="300" r="7"/>
+    <circle cx="372" cy="196" r="4"/><circle cx="428" cy="196" r="4"/>
+    <circle cx="360" cy="250" r="4"/><circle cx="440" cy="250" r="4"/>
+  </g>
+  <rect x="0" y="800" width="800" height="200" fill="url(#carpet)"/>
+  <rect x="0" y="800" width="800" height="10" fill="#c9a227" opacity="0.6"/>
+  <g fill="#04150f" opacity="0.9">
+    <ellipse cx="230" cy="880" rx="60" ry="12"/><ellipse cx="570" cy="880" rx="60" ry="12"/>
+    <ellipse cx="400" cy="930" rx="70" ry="12"/>
+  </g>
+</svg>

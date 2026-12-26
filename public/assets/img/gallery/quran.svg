@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="کتاب‌خوانی و نور قرآن">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04150f"/>
+      <stop offset="1" stop-color="#082b21"/>
+    </linearGradient>
+    <radialGradient id="bookglow" cx="0.5" cy="0.45" r="0.55">
+      <stop offset="0" stop-color="#e7d193" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#e7d193" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf9ee"/>
+      <stop offset="1" stop-color="#efe6cf"/>
+    </linearGradient>
+    <linearGradient id="gold5" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7d193"/>
+      <stop offset="1" stop-color="#c9a227"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg5)"/>
+  <g fill="#e7d193">
+    <path d="M400 120 L408 150 L440 158 L408 166 L400 196 L392 166 L360 158 L392 150 Z" opacity="0.9"/>
+    <circle cx="180" cy="180" r="2" opacity="0.6"/><circle cx="630" cy="140" r="2.2" opacity="0.7"/>
+    <circle cx="700" cy="300" r="1.8" opacity="0.6"/><circle cx="90" cy="340" r="1.8" opacity="0.5"/>
+  </g>
+  <circle cx="400" cy="560" r="330" fill="url(#bookglow)"/>
+  <g opacity="0.16" fill="#e7d193">
+    <path d="M400 200 L330 560 L400 520 L470 560 Z"/>
+    <path d="M400 200 L260 500 L340 520 L400 480 Z" opacity="0.6"/>
+    <path d="M400 200 L540 500 L460 520 L400 480 Z" opacity="0.6"/>
+  </g>
+  <path d="M400 560 C330 510 220 510 150 560 L150 760 C220 710 330 710 400 760 C470 710 580 710 650 760 L650 560 C580 510 470 510 400 560 Z" fill="url(#page)" stroke="#c9a227" stroke-width="2"/>
+  <path d="M400 560 L400 760" stroke="#c9a227" stroke-width="2.4"/>
+  <g stroke="#0f5c46" stroke-width="3" opacity="0.55" stroke-linecap="round">
+    <path d="M210 590 C260 570 320 570 360 590"/>
+    <path d="M210 625 C260 605 320 605 360 625"/>
+    <path d="M210 660 C260 640 320 640 360 660"/>
+    <path d="M210 695 C260 675 320 675 360 695"/>
+    <path d="M440 590 C490 570 550 570 590 590"/>
+    <path d="M440 625 C490 605 550 605 590 625"/>
+    <path d="M440 660 C490 640 550 640 590 660"/>
+    <path d="M440 695 C490 675 550 675 590 695"/>
+  </g>
+  <path d="M400 560 C330 510 220 510 150 560 L150 575 C220 525 330 525 400 575 C470 525 580 525 650 575 L650 560 C580 510 470 510 400 560 Z" fill="#e7d193" opacity="0.5"/>
+  <rect x="150" y="760" width="500" height="16" rx="4" fill="url(#gold5)"/>
+  <ellipse cx="400" cy="920" rx="280" ry="14" fill="#04150f" opacity="0.6"/>
+</svg>

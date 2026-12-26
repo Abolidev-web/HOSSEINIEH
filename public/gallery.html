@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گالری تصاویر و ویدئوها | حسینیه حضرت موسی‌بن‌جعفر (ع)</title>
+  <meta name="description" content="گالری تصاویر و ویدئوهای حسینیه حضرت موسی‌بن‌جعفر (ع) در سادات سیوجان؛ معماری، مراسم و لحظات ماندگار.">
+  <meta property="og:title" content="گالری تصاویر و ویدئوها | حسینیه حضرت موسی‌بن‌جعفر (ع)">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/assets/img/og-image.svg">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="/">صفحه اصلی</a> / گالری</div>
+        <h1>گالری تصاویر و ویدئوها</h1>
+        <p>نگاهی تصویری به حسینیه حضرت موسی‌بن‌جعفر (ع) و مراسم آن</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="toolbar">
+          <div class="chips" id="typeChips">
+            <button class="chip active" data-type="">همه</button>
+            <button class="chip" data-type="image">تصاویر</button>
+            <button class="chip" data-type="video">ویدئوها</button>
+          </div>
+          <div class="chips" id="categoryChips"></div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+        <nav class="pagination" id="pagination" aria-label="صفحه‌بندی گالری"></nav>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/js/pages/gallery.js"></script>
+</body>
+</html>

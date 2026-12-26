@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>پنل مدیریت | حسینیه حضرت موسی‌بن‌جعفر (ع)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+  <link rel="preload" href="/assets/fonts/Vazirmatn-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/admin/assets/admin.css">
+</head>
+<body>
+  <!-- صفحه ورود -->
+  <div class="admin-login" id="loginScreen">
+    <div class="login-card">
+      <img src="/assets/img/logo.svg" alt="لوگوی حسینیه" width="72" height="72">
+      <h1>پنل مدیریت حسینیه</h1>
+      <p>حسینیه حضرت موسی‌بن‌جعفر (ع) — سادات سیوجان</p>
+      <div class="form-msg" id="loginMsg" role="alert"></div>
+      <form id="loginForm" novalidate>
+        <div class="field" style="text-align:right">
+          <label for="username">نام کاربری</label>
+          <input type="text" id="username" autocomplete="username" required maxlength="64">
+        </div>
+        <div class="field" style="text-align:right">
+          <label for="password">گذرواژه</label>
+          <input type="password" id="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-gold btn-block" id="loginBtn">ورود به پنل</button>
+      </form>
+      <p style="margin-top:16px;font-size:0.82rem;color:var(--ink-soft)">
+        <a href="/" style="color:var(--green-600);font-weight:600">← بازگشت به وب‌سایت</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- پوسته پنل -->
+  <div class="admin-shell" id="adminShell">
+    <div class="admin-topbar">
+      <span class="brand">
+        <img src="/assets/img/logo.svg" alt="" width="34" height="34">
+        <span>پنل مدیریت حسینیه</span>
+      </span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a class="btn btn-outline btn-sm" href="/" target="_blank" rel="noopener">مشاهده سایت</a>
+        <button class="btn btn-gold btn-sm" id="logoutBtn">خروج</button>
+      </div>
+    </div>
+
+    <div class="admin-body">
+      <nav class="admin-side" id="adminSide" aria-label="منوی پنل مدیریت">
+        <button data-view="dashboard" class="active">داشبورد</button>
+        <button data-view="news">اخبار</button>
+        <button data-view="ceremonies">مراسم</button>
+        <button data-view="gallery">گالری</button>
+        <button data-view="messages">پیام‌ها <span class="badge unread" id="unreadBadge" style="display:none"></span></button>
+        <button data-view="settings">تنظیمات سایت</button>
+        <button data-view="security">امنیت و گذرواژه</button>
+      </nav>
+      <main class="admin-main" id="adminMain"></main>
+    </div>
+  </div>
+
+  <!-- مودال عمومی -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="modalTitle"></h3>
+      <div id="modalBody"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="/admin/assets/admin.js"></script>
+</body>
+</html>

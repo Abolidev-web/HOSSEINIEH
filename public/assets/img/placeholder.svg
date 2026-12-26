@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="تصویر نمونه">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d4735"/>
+      <stop offset="1" stop-color="#04150f"/>
+    </linearGradient>
+    <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7d193"/>
+      <stop offset="1" stop-color="#c9a227"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#pbg)"/>
+  <g fill="none" stroke="url(#pg)" stroke-opacity="0.5" stroke-width="2">
+    <rect x="330" y="180" width="140" height="140" rx="4"/>
+    <rect x="330" y="180" width="140" height="140" rx="4" transform="rotate(45 400 250)"/>
+  </g>
+  <path d="M362 330c0-26 13-42 38-42s38 16 38 42z" fill="#e7d193" opacity="0.85"/>
+  <rect x="360" y="330" width="80" height="6" rx="3" fill="url(#pg)"/>
+  <text x="400" y="430" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="26" fill="#e7d193" opacity="0.8">تصویر نمونه</text>
+</svg>

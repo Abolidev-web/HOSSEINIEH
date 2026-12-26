@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="کاشی‌کاری و نقوش هندسی">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a3527"/>
+      <stop offset="1" stop-color="#04150f"/>
+    </linearGradient>
+    <pattern id="girih" width="140" height="140" patternUnits="userSpaceOnUse" fill="none" stroke="#c9a227" stroke-opacity="0.55" stroke-width="1.4">
+      <rect x="40.6" y="40.6" width="58.8" height="58.8"/>
+      <rect x="40.6" y="40.6" width="58.8" height="58.8" transform="rotate(45 70 70)"/>
+      <rect x="-8.5" y="-8.5" width="17" height="17" transform="rotate(45)"/>
+      <rect x="131.5" y="-8.5" width="17" height="17" transform="rotate(45 140 0)"/>
+      <rect x="-8.5" y="131.5" width="17" height="17" transform="rotate(45 0 140)"/>
+      <rect x="131.5" y="131.5" width="17" height="17" transform="rotate(45 140 140)"/>
+    </pattern>
+    <radialGradient id="vig" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#e7d193" stop-opacity="0.14"/>
+      <stop offset="0.7" stop-color="#04150f" stop-opacity="0"/>
+      <stop offset="1" stop-color="#04150f" stop-opacity="0.75"/>
+    </radialGradient>
+    <linearGradient id="gold4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7d193"/>
+      <stop offset="1" stop-color="#c9a227"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg4)"/>
+  <rect width="800" height="1000" fill="url(#girih)"/>
+  <rect width="800" height="1000" fill="url(#vig)"/>
+  <g transform="translate(400 420)">
+    <circle r="150" fill="#06231b" opacity="0.88"/>
+    <circle r="150" fill="none" stroke="url(#gold4)" stroke-width="3"/>
+    <circle r="118" fill="none" stroke="url(#gold4)" stroke-width="1.2" opacity="0.7"/>
+    <g fill="none" stroke="url(#gold4)" stroke-width="3">
+      <rect x="-79" y="-79" width="158" height="158"/>
+      <rect x="-79" y="-79" width="158" height="158" transform="rotate(45)"/>
+    </g>
+    <circle r="26" fill="url(#gold4)"/>
+    <circle r="12" fill="#06231b"/>
+  </g>
+  <g fill="#e7d193" opacity="0.9">
+    <circle cx="400" cy="700" r="2.4"/><circle cx="180" cy="760" r="2"/><circle cx="620" cy="780" r="2.2"/>
+    <circle cx="240" cy="220" r="2"/><circle cx="580" cy="190" r="2.2"/>
+  </g>
+</svg>

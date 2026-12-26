@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="مینارهای حسینیه در غروب">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04150f"/>
+      <stop offset="0.5" stop-color="#0a3527"/>
+      <stop offset="0.78" stop-color="#147156"/>
+      <stop offset="1" stop-color="#c9a227"/>
+    </linearGradient>
+    <radialGradient id="suns" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e7d193" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#e7d193" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#dusk)"/>
+  <circle cx="400" cy="880" r="260" fill="url(#suns)" opacity="0.5"/>
+  <circle cx="400" cy="880" r="90" fill="#e7d193" opacity="0.9"/>
+  <circle cx="620" cy="180" r="34" fill="#f7efd9" opacity="0.9"/>
+  <circle cx="632" cy="172" r="28" fill="#04150f"/>
+  <g fill="#04150f">
+    <path d="M120 260 q14 -16 28 0 q-14 -8 -28 0 Z"/>
+    <path d="M180 320 q12 -14 24 0 q-12 -7 -24 0 Z"/>
+    <path d="M660 300 q12 -14 24 0 q-12 -7 -24 0 Z"/>
+    <path d="M700 240 q10 -12 20 0 q-10 -6 -20 0 Z"/>
+  </g>
+  <g fill="#04150f">
+    <rect x="268" y="420" width="34" height="580"/>
+    <rect x="252" y="540" width="66" height="16" rx="4"/>
+    <rect x="252" y="680" width="66" height="16" rx="4"/>
+    <path d="M268 420 C268 350 285 310 285 310 C285 310 302 350 302 420 Z"/>
+    <rect x="283.4" y="268" width="3.2" height="44"/>
+    <circle cx="285" cy="258" r="7"/>
+    <rect x="498" y="420" width="34" height="580"/>
+    <rect x="482" y="540" width="66" height="16" rx="4"/>
+    <rect x="482" y="680" width="66" height="16" rx="4"/>
+    <path d="M498 420 C498 350 515 310 515 310 C515 310 532 350 532 420 Z"/>
+    <rect x="513.4" y="268" width="3.2" height="44"/>
+    <circle cx="515" cy="258" r="7"/>
+  </g>
+  <rect x="0" y="980" width="800" height="20" fill="#04150f"/>
+  <ellipse cx="400" cy="1000" rx="420" ry="40" fill="#04150f" opacity="0.6"/>
+</svg>

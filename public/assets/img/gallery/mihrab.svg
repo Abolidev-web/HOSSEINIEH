@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="محراب حسینیه">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#06231b"/>
+      <stop offset="1" stop-color="#0a3527"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7d193"/>
+      <stop offset="1" stop-color="#c9a227"/>
+    </linearGradient>
+    <radialGradient id="lampglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e7d193" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#e7d193" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="tile" width="80" height="80" patternUnits="userSpaceOnUse" fill="none" stroke="#c9a227" stroke-opacity="0.4" stroke-width="1">
+      <rect x="22" y="22" width="36" height="36"/>
+      <rect x="22" y="22" width="36" height="36" transform="rotate(45 40 40)"/>
+      <circle cx="40" cy="40" r="6"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg2)"/>
+  <path d="M170 940 L170 380 C170 220 265 120 400 120 C535 120 630 220 630 380 L630 940 Z" fill="url(#tile)" stroke="url(#gold2)" stroke-width="4"/>
+  <path d="M205 940 L205 395 C205 250 288 152 400 152 C512 152 595 250 595 395 L595 940 Z" fill="#06231b" stroke="url(#gold2)" stroke-width="1.4" opacity="0.96"/>
+  <circle cx="400" cy="430" r="170" fill="url(#lampglow)"/>
+  <line x1="400" y1="170" x2="400" y2="330" stroke="#c9a227" stroke-width="2.4"/>
+  <path d="M368 330 L432 330 L448 420 L352 420 Z" fill="#0a3527" stroke="#c9a227" stroke-width="2.6"/>
+  <path d="M380 346 L420 346 L430 404 L370 404 Z" fill="#e7d193" opacity="0.9"/>
+  <circle cx="400" cy="400" r="10" fill="#fff7dd"/>
+  <rect x="388" y="320" width="24" height="10" fill="#c9a227"/>
+  <ellipse cx="400" cy="940" rx="240" ry="16" fill="#04150f" opacity="0.8"/>
+  <g stroke="#c9a227" stroke-width="1" opacity="0.35">
+    <line x1="170" y1="940" x2="630" y2="940"/>
+    <line x1="150" y1="912" x2="650" y2="912"/>
+  </g>
+</svg>

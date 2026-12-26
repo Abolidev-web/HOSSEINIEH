@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="فانوس‌های حسینیه">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04150f"/>
+      <stop offset="1" stop-color="#082b21"/>
+    </linearGradient>
+    <radialGradient id="lg" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e7d193" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#e7d193" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7d193"/>
+      <stop offset="1" stop-color="#c9a227"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg3)"/>
+  <g opacity="0.35" fill="#e7d193">
+    <circle cx="120" cy="240" r="26" opacity="0.25"/><circle cx="690" cy="180" r="20" opacity="0.2"/>
+    <circle cx="640" cy="700" r="30" opacity="0.18"/><circle cx="150" cy="760" r="22" opacity="0.2"/>
+    <circle cx="420" cy="120" r="16" opacity="0.2"/>
+  </g>
+  <g stroke="#c9a227" stroke-width="2.4">
+    <line x1="250" y1="0" x2="250" y2="280"/>
+    <line x1="430" y1="0" x2="430" y2="170"/>
+    <line x1="600" y1="0" x2="600" y2="330"/>
+  </g>
+  <g>
+    <circle cx="250" cy="360" r="120" fill="url(#lg)"/>
+    <circle cx="430" cy="250" r="100" fill="url(#lg)"/>
+    <circle cx="600" cy="410" r="130" fill="url(#lg)"/>
+  </g>
+  <g>
+    <path d="M222 280 L278 280 L290 380 L210 380 Z" fill="#0a3527" stroke="url(#gold3)" stroke-width="3"/>
+    <path d="M232 296 L268 296 L276 364 L224 364 Z" fill="#e7d193" opacity="0.85"/>
+    <rect x="240" y="268" width="20" height="12" fill="#c9a227"/>
+    <circle cx="250" cy="350" r="7" fill="#fff7dd"/>
+    <path d="M408 170 L452 170 L462 260 L398 260 Z" fill="#0a3527" stroke="url(#gold3)" stroke-width="2.6"/>
+    <path d="M417 184 L443 184 L449 246 L411 246 Z" fill="#e7d193" opacity="0.85"/>
+    <rect x="422" y="160" width="16" height="10" fill="#c9a227"/>
+    <circle cx="430" cy="238" r="6" fill="#fff7dd"/>
+    <path d="M566 330 L634 330 L650 450 L550 450 Z" fill="#0a3527" stroke="url(#gold3)" stroke-width="3.2"/>
+    <path d="M578 348 L622 348 L632 432 L568 432 Z" fill="#e7d193" opacity="0.85"/>
+    <rect x="588" y="316" width="24" height="14" fill="#c9a227"/>
+    <circle cx="600" cy="416" r="8" fill="#fff7dd"/>
+  </g>
+  <g fill="#c9a227" opacity="0.8">
+    <circle cx="250" cy="392" r="5"/><circle cx="430" cy="272" r="4.4"/><circle cx="600" cy="462" r="5.4"/>
+  </g>
+  <ellipse cx="400" cy="950" rx="330" ry="14" fill="#04150f" opacity="0.7"/>
+</svg>
