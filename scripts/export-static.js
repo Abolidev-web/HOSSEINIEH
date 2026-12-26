@@ -2,8 +2,9 @@
 // Boots the real Express server on a scratch port, crawls the public pages,
 // rewrites root-relative URLs under the Pages project sub-path (/HOSSEINIEH),
 // and writes a deployable `dist/` folder. Run by GitHub Actions (see
-// .github/workflows/deploy-pages.yml). Dynamic features (admin panel, contact
-// form submission) are server-only and are not part of the static export.
+// .github/workflows/deploy-pages.yml). The static phone panel at /admin/
+// edits site-content.json through the GitHub API; the server admin panel
+// and contact-form submission remain server-only.
 const fs = require('fs');
 const path = require('path');
 
@@ -20,11 +21,11 @@ const { db } = require('../server/db');
 
 function rewrite(html) {
   return html
-    // Admin panel is server-only: strip its links from the static Pages
-    // version so visitors never land on a 404 from a dead button.
-    .replace(/<a\b[^>]*href=(["'])\/admin\/login\1[^>]*>[\s\S]*?<\/a>/g, '')
     .replace(/(href|src|action|content)="\//g, '$1="' + PAGES_BASE + '/')
     .replace(/(href|src|action|content)='\//g, "$1='" + PAGES_BASE + '/')
+    // On Pages, the admin entry opens the static phone panel at /admin/
+    .replace(/href="\/HOSSEINIEH\/admin\/login"/g, 'href="' + PAGES_BASE + '/admin/"')
+    .replace(/href='\/HOSSEINIEH\/admin\/login'/g, "href='" + PAGES_BASE + "/admin/'")
     .replace(/url\(\//g, 'url(' + PAGES_BASE + '/')
     .split('http://127.0.0.1:' + PORT).join(PUBLIC_ORIGIN)
     .split('http://localhost:' + PORT).join(PUBLIC_ORIGIN)
@@ -58,6 +59,14 @@ async function savePage(urlPath, outFile) {
   // static assets (css/js/fonts/images/uploads)
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
+
+  // Static phone panel (talks to the GitHub API) served at /admin/ on Pages;
+  // in the live preview it is reachable at /panel/ from the public folder.
+  const panelIndex = path.join(DIST, 'panel', 'index.html');
+  if (fs.existsSync(panelIndex)) {
+    fs.mkdirSync(path.join(DIST, 'admin'), { recursive: true });
+    fs.copyFileSync(panelIndex, path.join(DIST, 'admin', 'index.html'));
+  }
 
   // CSS files reference assets with absolute paths (/fonts/...); rewrite them
   // under the Pages sub-path so fonts/backgrounds resolve on the project site.
