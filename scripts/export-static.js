@@ -20,6 +20,9 @@ const { db } = require('../server/db');
 
 function rewrite(html) {
   return html
+    // Admin panel is server-only: strip its links from the static Pages
+    // version so visitors never land on a 404 from a dead button.
+    .replace(/<a\b[^>]*href=(["'])\/admin\/login\1[^>]*>[\s\S]*?<\/a>/g, '')
     .replace(/(href|src|action|content)="\//g, '$1="' + PAGES_BASE + '/')
     .replace(/(href|src|action|content)='\//g, "$1='" + PAGES_BASE + '/')
     .replace(/url\(\//g, 'url(' + PAGES_BASE + '/')
