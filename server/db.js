@@ -163,6 +163,15 @@ function seed() {
     seo_keywords: 'حسینیه, موسی بن جعفر, سادات سیوجان, عزاداری, مراسم مذهبی, هیئت'
   };
 
+  // Content managed by the phone panel on GitHub Pages lives in
+  // site-content.json (repo root) and overrides the built-in defaults.
+  let siteContent = null;
+  try {
+    const contentPath = path.join(__dirname, '..', 'site-content.json');
+    if (fs.existsSync(contentPath)) siteContent = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
+  } catch (e) { siteContent = null; }
+  if (siteContent && siteContent.settings) Object.assign(settings, siteContent.settings);
+
   const ins = db.prepare('INSERT INTO settings(key, value) VALUES(?, ?)');
   db.exec('BEGIN');
   for (const [k, v] of Object.entries(settings)) ins.run(k, v);
@@ -190,6 +199,19 @@ function seed() {
       image: '/assets/images/news/news-ghadir-hourglass.jpg'
     }
   ];
+  if (siteContent && Array.isArray(siteContent.news) && siteContent.news.length) {
+    newsRows.length = 0;
+    for (const n of siteContent.news) {
+      if (!n || !n.title) continue;
+      newsRows.push({
+        title: String(n.title),
+        summary: n.summary || '',
+        body: n.body || '',
+        category: n.category || 'اطلاعیه',
+        image: n.image || ''
+      });
+    }
+  }
   const newsIns = db.prepare(`INSERT INTO news(slug, title, summary, body, image, category, published_at, status)
     VALUES(?, ?, ?, ?, ?, ?, datetime('now','localtime'), 'published')`);
   newsRows.forEach((n, i) => newsIns.run(slugify(n.title, 'news-' + (i + 1)), n.title, n.summary, n.body, n.image, n.category));
@@ -199,6 +221,21 @@ function seed() {
     { title: 'شب‌های محرم', description: 'برگزاری مراسم عزاداری و سوگواری سیدالشهدا (ع) در شب‌های دههٔ محرم.', type: 'عزاداری', date: '', time: '۲۰:۰۰', location: '', recurring: 0 },
     { title: 'عید غدیر', description: 'مراسم عید سعید غدیر خم با سخنرانی و جشن.', type: 'جشن', date: '۱۸ ذی‌الحجه', time: '۱۹:۰۰', location: '', recurring: 0 }
   ];
+  if (siteContent && Array.isArray(siteContent.ceremonies) && siteContent.ceremonies.length) {
+    cerRows.length = 0;
+    for (const c of siteContent.ceremonies) {
+      if (!c || !c.title) continue;
+      cerRows.push({
+        title: String(c.title),
+        description: c.description || '',
+        type: c.type || 'عزاداری',
+        date: c.date || '',
+        time: c.time || '',
+        location: c.location || '',
+        recurring: c.recurring ? 1 : 0
+      });
+    }
+  }
   const cerIns = db.prepare(`INSERT INTO ceremonies(title, description, type, date, time, location, recurring, status)
     VALUES(?, ?, ?, ?, ?, ?, ?, 'active')`);
   cerRows.forEach(c => cerIns.run(c.title, c.description, c.type, c.date, c.time, c.location, c.recurring));
@@ -211,13 +248,38 @@ function seed() {
     { title: 'عملیات عمرانی حسینیه', description: 'بتن‌ریزی و آغاز عملیات توسعه و عمران محوطهٔ حسینیه.', type: 'image', file_path: '/assets/images/real/gallery-real-4.jpg' },
     { title: 'گردهمایی عزاداران در محوطهٔ حسینیه', description: 'تجمع عزاداران در محوطه و سازهٔ فلزی حسینیه.', type: 'image', file_path: '/assets/images/real/gallery-real-5.jpg' },
   ];
-  const galIns = db.prepare(`INSERT INTO gallery(title, description, type, file_path, sort_order) VALUES(?, ?, ?, ?, ?)`);
+  if (siteContent && Array.isArray(siteContent.gallery) && siteContent.gallery.length) {
+    galRows.length = 0;
+    for (const g of siteContent.gallery) {
+      if (!g || !g.file_path) continue;
+      galRows.push({
+        title: g.title || '',
+        description: g.description || '',
+        type: String(g.type || 'image').trim(),
+        file_path: g.file_path
+      });
+    }
+  }
+  const galIns = db.prepare(`INSERT INTO gallery(title, description, type, file_path, sort_order) VALUES(?, ?, ?, ?, ?)`);;
   galRows.forEach((g, i) => galIns.run(g.title, g.description, g.type.trim(), g.file_path, i + 1));
 
   // Sample donations
   const donRows = [
     { title: 'کمک به هزینه‌های جاری', description: 'مشارکت در پرداخت هزینه‌های حسینیه — با یاری شما هزینه‌های جاری حسینیه تأمین و چراغ این خانهٔ اهل‌بیت (ع) همیشه روشن می‌ماند.', account_info: '', payment_methods: JSON.stringify([{ name: 'شماره کارت', value: '6037997599781953' }, { name: 'شماره حساب', value: '0178787979007' }, { name: 'شماره شبا', value: 'IR690170000000178787979007' }]), qr_image: '', sort_order: 1 },
   ];
+  if (siteContent && Array.isArray(siteContent.donations) && siteContent.donations.length) {
+    donRows.length = 0;
+    siteContent.donations.forEach((d, i) => {
+      if (!d || !d.title) return;
+      donRows.push({
+        title: String(d.title),
+        description: d.description || '',
+        account_info: d.account_info || '',
+        payment_methods: typeof d.payment_methods === 'string' ? d.payment_methods : JSON.stringify(d.payment_methods || []),
+        sort_order: i + 1
+      });
+    });
+  }
   const donIns = db.prepare(`INSERT INTO donations(title, description, account_info, payment_methods, active, sort_order) VALUES(?, ?, ?, ?, 1, ?)`);
   donRows.forEach(d => donIns.run(d.title, d.description, d.account_info, d.payment_methods, d.sort_order));
 }

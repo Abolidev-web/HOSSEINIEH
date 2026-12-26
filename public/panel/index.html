@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پنل مدیریت | حسینیه حضرت موسی بن جعفر (ع)</title>
+<link rel="stylesheet" href="../css/fonts.css?v=3">
+<style>
+  :root{--green:#0b5d4f;--green2:#177e6a;--gold:#c9a24b;--ink:#17342c;--muted:#6b7f78;--line:#dce8e2;--bg:#f3f7f5;--red:#b3261e}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Naskh Arabic',Tahoma,Arial,sans-serif;font-size:16px;line-height:1.9}
+  .top{background:linear-gradient(135deg,var(--green),#052f2c);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+  .top strong{font-size:1rem;flex:1}
+  .top a{color:#ffe9b0;text-decoration:none;font-size:.9rem}
+  .top button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;padding:6px 12px;font-family:inherit;font-size:.85rem;min-height:40px}
+  main{max-width:760px;margin:0 auto;padding:16px 14px 110px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(11,93,79,.06)}
+  h1{font-size:1.3rem;margin:0 0 8px} h2{font-size:1.1rem;margin:4px 0 12px}
+  p.note{color:var(--muted);font-size:.9rem;margin:6px 0 14px}
+  label{display:block;font-size:.9rem;font-weight:700;margin:12px 0 4px}
+  .input,select,textarea{width:100%;padding:12px 14px;font-size:16px;font-family:inherit;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  textarea{min-height:110px;line-height:1.9}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:12px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-gold{background:var(--gold);color:#241a02}
+  .btn-block{width:100%;margin-top:16px}
+  .btn-danger{background:#fdecea;color:var(--red);min-height:42px;padding:6px 14px;font-size:.88rem;border-radius:10px}
+  .msg{display:none;margin-top:12px;padding:10px 14px;border-radius:12px;font-size:.92rem}
+  .msg.ok{display:block;background:#e6f6ef;color:#0b5d4f}
+  .msg.err{display:block;background:#fdecea;color:var(--red)}
+  details{margin-top:16px;border:1px dashed var(--green2);border-radius:12px;padding:10px 14px;background:#f7fbf9}
+  summary{cursor:pointer;font-weight:700;color:var(--green)}
+  details ol{margin:8px 0;padding-right:20px;font-size:.9rem;color:var(--ink)}
+  details code{direction:ltr;unicode-bidi:embed;background:#eef3f1;padding:0 6px;border-radius:6px}
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab-btn{flex:0 0 auto;min-height:46px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:inherit;font-weight:700;font-size:.95rem;color:var(--ink);cursor:pointer}
+  .tab-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+  .sec{display:none} .sec.active{display:block}
+  ul.list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+  ul.list li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  ul.list .row{display:flex;gap:10px;align-items:flex-start}
+  ul.list .grow{flex:1;min-width:0}
+  ul.list .t{font-weight:700}
+  ul.list .m{color:var(--muted);font-size:.85rem}
+  .savebar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:5}
+  .savebar .btn{flex:1}
+  #saveMsg{font-size:.85rem;color:var(--muted)}
+  .hidden{display:none!important}
+  .ltr{direction:ltr;text-align:left}
+</style>
+</head>
+<body>
+<div class="top">
+  <strong>پنل مدیریت حسینیه</strong>
+  <a href="../">مشاهده سایت</a>
+  <button type="button" id="logoutBtn" class="hidden">خروج</button>
+</div>
+
+<main>
+  <!-- Login -->
+  <section id="loginCard" class="card">
+    <h1>ورود به پنل مدیریت</h1>
+    <p class="note">برای ورود، توکن گیت‌هاب مدیر را وارد کنید. توکن فقط روی همین گوشی ذخیره می‌شود و هر بار لازم نیست دوباره وارد کنید.</p>
+    <label for="tokenInput">توکن دسترسی گیت‌هاب</label>
+    <input class="input ltr" id="tokenInput" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_..." >
+    <button class="btn btn-primary btn-block" id="loginBtn" type="button">ورود به پنل</button>
+    <div class="msg" id="loginMsg"></div>
+    <details>
+      <summary>راهنمای ساخت توکن (فقط یک بار روی گوشی)</summary>
+      <ol>
+        <li>در مرورگر گوشی وارد <code>github.com</code> شوید و با حساب مدیر وارد شوید.</li>
+        <li>روی عکس پروفایل بزنید ← <b>Settings</b></li>
+        <li>پایین منوی سمت چپ: <b>Developer settings</b> ← <b>Personal access tokens</b> ← <b>Fine-grained tokens</b> ← <b>Generate new token</b></li>
+        <li>نام توکن: <code>Hosseinieh Panel</code> — مدت اعتبار: <b>۱ سال</b></li>
+        <li>بخش Repository access: گزینهٔ <b>Only select repositories</b> و مخزن <code>HOSSEINIEH</code> را انتخاب کنید.</li>
+        <li>بخش Permissions ← Repository permissions ← <b>Contents</b> ← <b>Read and write</b></li>
+        <li>دکمهٔ <b>Generate token</b> را بزنید، توکن ساخته‌شده را کپی کنید و همین‌جا بچسبانید.</li>
+      </ol>
+      <p class="note">توجه: توکن مثل کلید خانهٔ سایت است؛ آن را به هیچ‌کس ندهید و در هیچ چتی ارسال نکنید. فقط همین‌جا در گوشی خودتان وارد کنید.</p>
+    </details>
+  </section>
+
+  <!-- App -->
+  <section id="app" class="hidden">
+    <nav class="tabs" aria-label="بخش‌های پنل">
+      <button type="button" class="tab-btn active" data-tab="news">اطلاعیه‌ها</button>
+      <button type="button" class="tab-btn" data-tab="ceremonies">مراسم</button>
+      <button type="button" class="tab-btn" data-tab="donations">نذورات</button>
+      <button type="button" class="tab-btn" data-tab="gallery">گالری</button>
+      <button type="button" class="tab-btn" data-tab="settings">تنظیمات</button>
+    </nav>
+
+    <div class="sec active" id="sec-news">
+      <div class="card">
+        <h2>افزودن اطلاعیه جدید</h2>
+        <label for="nTitle">عنوان اطلاعیه *</label>
+        <input class="input" id="nTitle" type="text" placeholder="مثلاً اطلاعیه برنامه‌های دهه اول محرم">
+        <label for="nSummary">خلاصه کوتاه</label>
+        <input class="input" id="nSummary" type="text">
+        <label for="nBody">متن اطلاعیه *</label>
+        <textarea id="nBody" placeholder="متن کامل اطلاعیه را اینجا بنویسید..."></textarea>
+        <label for="nCategory">دسته‌بندی</label>
+        <select id="nCategory">
+          <option>اطلاعیه</option><option>فرهنگی</option><option>گزارش</option><option>عمومی</option>
+        </select>
+        <label for="nImage">عکس اطلاعیه</label>
+        <select id="nImage">
+          <option value="">بدون عکس</option>
+          <option value="/assets/images/news/news-moharram-hourglass.jpg">ساعت شنی — محرم</option>
+          <option value="/assets/images/news/news-ghadir-hourglass.jpg">ساعت شنی — غدیر</option>
+        </select>
+        <button class="btn btn-gold btn-block" id="addNewsBtn" type="button">+ افزودن اطلاعیه</button>
+      </div>
+      <ul class="list" id="newsList"></ul>
+    </div>
+
+    <div class="sec" id="sec-ceremonies">
+      <div class="card">
+        <h2>افزودن مراسم</h2>
+        <label for="cTitle">عنوان مراسم *</label>
+        <input class="input" id="cTitle" type="text">
+        <label for="cDesc">توضیح</label>
+        <textarea id="cDesc"></textarea>
+        <label for="cType">نوع</label>
+        <select id="cType"><option>عزاداری</option><option>جشن</option><option>سخنرانی</option><option>فرهنگی</option></select>
+        <label for="cDate">تاریخ</label>
+        <input class="input" id="cDate" type="text" placeholder="مثلاً ۱۸ ذی‌الحجه">
+        <label for="cTime">ساعت</label>
+        <input class="input" id="cTime" type="text" placeholder="مثلاً ۲۰:۰۰">
+        <button class="btn btn-gold btn-block" id="addCerBtn" type="button">+ افزودن مراسم</button>
+      </div>
+      <ul class="list" id="cerList"></ul>
+    </div>
+
+    <div class="sec" id="sec-donations">
+      <div class="card">
+        <h2>افزودن مورد نذورات</h2>
+        <label for="dTitle">عنوان *</label>
+        <input class="input" id="dTitle" type="text" placeholder="کمک به هزینه‌های جاری">
+        <label for="dDesc">توضیح</label>
+        <textarea id="dDesc"></textarea>
+        <label for="dCard">شماره کارت</label>
+        <input class="input ltr" id="dCard" type="text" dir="ltr" inputmode="numeric">
+        <label for="dAccount">شماره حساب</label>
+        <input class="input ltr" id="dAccount" type="text" dir="ltr" inputmode="numeric">
+        <label for="dSheba">شماره شبا</label>
+        <input class="input ltr" id="dSheba" type="text" dir="ltr">
+        <button class="btn btn-gold btn-block" id="addDonBtn" type="button">+ افزودن مورد</button>
+      </div>
+      <ul class="list" id="donList"></ul>
+    </div>
+
+    <div class="sec" id="sec-gallery">
+      <p class="note">عنوان و توضیح عکس‌های گالری را می‌توانید ویرایش کنید. افزودن عکس جدید از نسخهٔ سروری پنل انجام می‌شود.</p>
+      <ul class="list" id="galList"></ul>
+    </div>
+
+    <div class="sec" id="sec-settings">
+      <div class="card">
+        <h2>اطلاعات تماس و مکان</h2>
+        <label for="sPhone">شماره تلفن</label>
+        <input class="input ltr" id="sPhone" type="text" dir="ltr" inputmode="tel">
+        <label for="sEitaa">لینک ایتا</label>
+        <input class="input ltr" id="sEitaa" type="text" dir="ltr">
+        <label for="sRubika">لینک روبیکا</label>
+        <input class="input ltr" id="sRubika" type="text" dir="ltr">
+        <label for="sAddress">نشانی</label>
+        <input class="input" id="sAddress" type="text">
+        <label for="sLocation">مکان (نوار بالای سایت)</label>
+        <input class="input" id="sLocation" type="text">
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="savebar hidden" id="savebar">
+  <span id="saveMsg">تغییرات را ذخیره کنید تا روی سایت منتشر شود</span>
+  <button class="btn btn-primary" id="saveBtn" type="button">ذخیره و انتشار</button>
+</div>
+
+<script>
+(function () {
+  var OWNER = 'Abolidev-web', REPO = 'HOSSEINIEH', FILE = 'site-content.json', BRANCH = 'main';
+  var TOKEN_KEY = 'hosseinieh_gh_token';
+  var token = localStorage.getItem(TOKEN_KEY) || '';
+  var SHA = '', CONTENT = null;
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function b64decode(str) {
+    var bin = atob(String(str).replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function b64encode(str) {
+    var bytes = new TextEncoder().encode(str), bin = '', CH = 0x8000;
+    for (var i = 0; i < bytes.length; i += CH) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(bin);
+  }
+  function api(url, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    }, opts.headers || {});
+    return fetch(url, opts);
+  }
+  function contentsUrl() {
+    return 'https://api.github.com/repos/' + OWNER + '/' + REPO + '/contents/' + FILE;
+  }
+  function showMsg(el, text, ok) {
+    el.textContent = text;
+    el.className = 'msg ' + (ok ? 'ok' : 'err');
+  }
+
+  function loadContent() {
+    return api(contentsUrl() + '?ref=' + BRANCH).then(function (res) {
+      if (res.status === 401 || res.status === 403) throw new Error('token');
+      if (!res.ok) throw new Error('http ' + res.status);
+      return res.json();
+    }).then(function (json) {
+      SHA = json.sha;
+      CONTENT = JSON.parse(b64decode(json.content));
+      CONTENT.settings = CONTENT.settings || {};
+      ['news', 'ceremonies', 'donations', 'gallery'].forEach(function (k) {
+        if (!Array.isArray(CONTENT[k])) CONTENT[k] = [];
+      });
+      renderAll();
+      $('loginCard').classList.add('hidden');
+      $('app').classList.remove('hidden');
+      $('savebar').classList.remove('hidden');
+      $('logoutBtn').classList.remove('hidden');
+    });
+  }
+
+  function renderNews() {
+    var ul = $('newsList');
+    if (!CONTENT.news.length) { ul.innerHTML = '<li>هنوز اطلاعیه‌ای نیست.</li>'; return; }
+    ul.innerHTML = CONTENT.news.map(function (n, i) {
+      return '<li><div class="row"><div class="grow"><div class="t">' + esc(n.title) + '</div>' +
+        '<div class="m">' + esc(n.category || '') + '</div></div>' +
+        '<button type="button" class="btn btn-danger" data-del-news="' + i + '">حذف</button></div></li>';
+    }).join('');
+  }
+  function renderCeremonies() {
+    var ul = $('cerList');
+    if (!CONTENT.ceremonies.length) { ul.innerHTML = '<li>مراسمی ثبت نشده است.</li>'; return; }
+    ul.innerHTML = CONTENT.ceremonies.map(function (c, i) {
+      return '<li><div class="row"><div class="grow"><div class="t">' + esc(c.title) + '</div>' +
+        '<div class="m">' + esc([c.type, c.date, c.time].filter(Boolean).join(' • ')) + '</div></div>' +
+        '<button type="button" class="btn btn-danger" data-del-cer="' + i + '">حذف</button></div></li>';
+    }).join('');
+  }
+  function donMethodsText(d) {
+    var ms = Array.isArray(d.payment_methods) ? d.payment_methods : [];
+    return ms.map(function (m) { return esc(m.name) + ': ' + esc(m.value); }).join(' • ');
+  }
+  function renderDonations() {
+    var ul = $('donList');
+    if (!CONTENT.donations.length) { ul.innerHTML = '<li>موردی ثبت نشده است.</li>'; return; }
+    ul.innerHTML = CONTENT.donations.map(function (d, i) {
+      return '<li><div class="row"><div class="grow"><div class="t">' + esc(d.title) + '</div>' +
+        '<div class="m">' + donMethodsText(d) + '</div></div>' +
+        '<button type="button" class="btn btn-danger" data-del-don="' + i + '">حذف</button></div></li>';
+    }).join('');
+  }
+  function renderGallery() {
+    var ul = $('galList');
+    if (!CONTENT.gallery.length) { ul.innerHTML = '<li>عکسی در گالری نیست.</li>'; return; }
+    ul.innerHTML = CONTENT.gallery.map(function (g, i) {
+      return '<li><label>عنوان عکس</label><input class="input" data-gal-title="' + i + '" value="' + esc(g.title) + '">' +
+        '<label>توضیح</label><input class="input" data-gal-desc="' + i + '" value="' + esc(g.description) + '">' +
+        '<div style="margin-top:8px;text-align:left"><button type="button" class="btn btn-danger" data-del-gal="' + i + '">حذف عکس</button></div></li>';
+    }).join('');
+  }
+  function renderSettings() {
+    var s = CONTENT.settings;
+    $('sPhone').value = s.contact_phone || '';
+    $('sEitaa').value = s.contact_eitaa || '';
+    $('sRubika').value = s.contact_rubika || '';
+    $('sAddress').value = s.contact_address || '';
+    $('sLocation').value = s.location || '';
+  }
+  function renderAll() { renderNews(); renderCeremonies(); renderDonations(); renderGallery(); renderSettings(); }
+
+  function collectSettings() {
+    CONTENT.settings.contact_phone = $('sPhone').value.trim();
+    CONTENT.settings.contact_eitaa = $('sEitaa').value.trim();
+    CONTENT.settings.contact_rubika = $('sRubika').value.trim();
+    CONTENT.settings.contact_address = $('sAddress').value.trim();
+    CONTENT.settings.location = $('sLocation').value.trim();
+  }
+
+  function save() {
+    collectSettings();
+    var btn = $('saveBtn'), msg = $('saveMsg');
+    btn.disabled = true; msg.textContent = 'در حال ذخیره و انتشار...';
+    api(contentsUrl(), {
+      method: 'PUT',
+      body: JSON.stringify({
+        message: 'به‌روزرسانی محتوای سایت از پنل مدیریت',
+        content: b64encode(JSON.stringify(CONTENT, null, 2) + '\n'),
+        sha: SHA, branch: BRANCH
+      })
+    }).then(function (res) {
+      return res.json().then(function (json) { return { ok: res.ok, status: res.status, json: json }; });
+    }).then(function (r) {
+      btn.disabled = false;
+      if (!r.ok) { msg.textContent = 'ذخیره نشد (خطای ' + r.status + '). دوباره تلاش کنید.'; return; }
+      SHA = r.json.content && r.json.content.sha ? r.json.content.sha : SHA;
+      msg.textContent = 'ذخیره شد ✓ سایت تا چند دقیقه دیگر به‌روز می‌شود.';
+    }).catch(function () {
+      btn.disabled = false;
+      msg.textContent = 'ارتباط با گیت‌هاب برقرار نشد. اینترنت را بررسی کنید.';
+    });
+  }
+
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.tab-btn').forEach(function (x) { x.classList.remove('active'); });
+      document.querySelectorAll('.sec').forEach(function (x) { x.classList.remove('active'); });
+      b.classList.add('active');
+      $('sec-' + b.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+
+  // Add handlers
+  $('addNewsBtn').addEventListener('click', function () {
+    var title = $('nTitle').value.trim(), body = $('nBody').value.trim();
+    if (!title || !body) { alert('عنوان و متن اطلاعیه را بنویسید.'); return; }
+    CONTENT.news.push({
+      title: title, summary: $('nSummary').value.trim(), body: body,
+      category: $('nCategory').value, image: $('nImage').value,
+      author: 'مدیریت حسینیه', status: 'published',
+      published_at: new Date().toISOString().slice(0, 19).replace('T', ' ')
+    });
+    $('nTitle').value = ''; $('nSummary').value = ''; $('nBody').value = '';
+    renderNews();
+    $('saveMsg').textContent = 'اطلاعیه اضافه شد؛ برای انتشار «ذخیره و انتشار» را بزنید.';
+  });
+  $('addCerBtn').addEventListener('click', function () {
+    var title = $('cTitle').value.trim();
+    if (!title) { alert('عنوان مراسم را بنویسید.'); return; }
+    CONTENT.ceremonies.push({
+      title: title, description: $('cDesc').value.trim(), type: $('cType').value,
+      date: $('cDate').value.trim(), time: $('cTime').value.trim(), location: '', recurring: 0
+    });
+    $('cTitle').value = ''; $('cDesc').value = ''; $('cDate').value = ''; $('cTime').value = '';
+    renderCeremonies();
+    $('saveMsg').textContent = 'مراسم اضافه شد؛ برای انتشار «ذخیره و انتشار» را بزنید.';
+  });
+  $('addDonBtn').addEventListener('click', function () {
+    var title = $('dTitle').value.trim();
+    if (!title) { alert('عنوان را بنویسید.'); return; }
+    var methods = [];
+    if ($('dCard').value.trim()) methods.push({ name: 'شماره کارت', value: $('dCard').value.trim() });
+    if ($('dAccount').value.trim()) methods.push({ name: 'شماره حساب', value: $('dAccount').value.trim() });
+    if ($('dSheba').value.trim()) methods.push({ name: 'شماره شبا', value: $('dSheba').value.trim() });
+    CONTENT.donations.push({
+      title: title, description: $('dDesc').value.trim(), account_info: '',
+      payment_methods: methods, sort_order: CONTENT.donations.length + 1
+    });
+    $('dTitle').value = ''; $('dDesc').value = ''; $('dCard').value = ''; $('dAccount').value = ''; $('dSheba').value = '';
+    renderDonations();
+    $('saveMsg').textContent = 'مورد اضافه شد؛ برای انتشار «ذخیره و انتشار» را بزنید.';
+  });
+
+  // Deletes + gallery edits (delegation)
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    function del(attr, arr, render) {
+      var v = t.getAttribute(attr);
+      if (v == null) return false;
+      if (confirm('حذف شود؟')) { arr.splice(Number(v), 1); render(); $('saveMsg').textContent = 'حذف شد؛ برای انتشار «ذخیره و انتشار» را بزنید.'; }
+      return true;
+    }
+    if (!CONTENT) return;
+    if (del('data-del-news', CONTENT.news, renderNews)) return;
+    if (del('data-del-cer', CONTENT.ceremonies, renderCeremonies)) return;
+    if (del('data-del-don', CONTENT.donations, renderDonations)) return;
+    if (del('data-del-gal', CONTENT.gallery, renderGallery)) return;
+  });
+  $('galList').addEventListener('input', function (e) {
+    if (!CONTENT) return;
+    var tt = e.target.getAttribute('data-gal-title'), dd = e.target.getAttribute('data-gal-desc');
+    if (tt != null) CONTENT.gallery[Number(tt)].title = e.target.value;
+    if (dd != null) CONTENT.gallery[Number(dd)].description = e.target.value;
+  });
+
+  $('saveBtn').addEventListener('click', save);
+
+  function doLogin() {
+    token = $('tokenInput').value.trim();
+    if (!token) { showMsg($('loginMsg'), 'توکن را وارد کنید.', false); return; }
+    $('loginBtn').disabled = true;
+    loadContent().then(function () {
+      localStorage.setItem(TOKEN_KEY, token);
+      $('loginBtn').disabled = false;
+    }).catch(function (err) {
+      $('loginBtn').disabled = false;
+      localStorage.removeItem(TOKEN_KEY);
+      showMsg($('loginMsg'), err.message === 'token'
+        ? 'این توکن درست کار نمی‌کند؛ راهنمای ساخت توکن را انجام دهید.'
+        : 'ارتباط با گیت‌هاب برقرار نشد. اینترنت را بررسی کنید.', false);
+    });
+  }
+  $('loginBtn').addEventListener('click', doLogin);
+  $('tokenInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
+  $('logoutBtn').addEventListener('click', function () {
+    localStorage.removeItem(TOKEN_KEY);
+    location.reload();
+  });
+
+  if (token) {
+    $('tokenInput').value = token;
+    loadContent().catch(function () {
+      localStorage.removeItem(TOKEN_KEY); token = '';
+      showMsg($('loginMsg'), 'توکن قبلی دیگر معتبر نیست؛ توکن جدید وارد کنید.', false);
+    });
+  }
+})();
+</script>
+</body>
+</html>
