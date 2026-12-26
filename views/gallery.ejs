@@ -1,0 +1,53 @@
+<%
+  function ytId(url) {
+    const m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/);
+    return m ? m[1] : '';
+  }
+%>
+<section class="page-hero pattern-overlay">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a><span class="sep">/</span><span aria-current="page">گالری تصاویر و ویدئوها</span>
+    </nav>
+    <h1>گالری تصاویر و ویدئوها</h1>
+    <p>تصاویر و لحظات ماندگار مراسم و فضای حسینیه؛ برای مشاهده تمام‌صفحه روی هر مورد کلیک کنید.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar reveal" role="navigation" aria-label="فیلتر گالری">
+      <a class="filter-chip<%= !activeType ? ' is-active' : '' %>" href="/gallery">همه</a>
+      <a class="filter-chip<%= activeType === 'image' ? ' is-active' : '' %>" href="/gallery?type=image">تصاویر</a>
+      <a class="filter-chip<%= activeType === 'video' ? ' is-active' : '' %>" href="/gallery?type=video">ویدئوها</a>
+    </div>
+
+    <% if (gallery && gallery.length) { %>
+      <div class="gallery-grid" id="galleryGrid">
+        <% gallery.forEach(function(g) {
+             const thumb = g.type === 'video'
+               ? (g.file_path || (ytId(g.video_url) ? 'https://img.youtube.com/vi/' + ytId(g.video_url) + '/hqdefault.jpg' : '/assets/images/placeholders/gallery-2.svg'))
+               : (g.file_path || '/assets/images/placeholders/gallery-1.svg');
+        %>
+          <button
+            class="gallery-item reveal"
+            type="button"
+            data-lightbox
+            data-type="<%= g.type || 'image' %>"
+            data-src="<%= g.type === 'video' ? (g.video_url || '') : (g.file_path || '') %>"
+            data-poster="<%= thumb %>"
+            data-title="<%= g.title || '' %>"
+            data-desc="<%= g.description || '' %>"
+            aria-label="نمایش تمام‌صفحه: <%= g.title || '' %>"
+          >
+            <img src="<%= thumb %>" alt="<%= g.title || '' %>" loading="lazy">
+            <% if (g.type === 'video') { %><span class="play-badge" aria-hidden="true">▶</span><% } %>
+            <span class="gallery-caption"><span><%= g.title || '' %></span><span aria-hidden="true">⤢</span></span>
+          </button>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state reveal"><span class="big">✦</span>موردی در این بخش یافت نشد.</div>
+    <% } %>
+  </div>
+</section>

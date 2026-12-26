@@ -1,0 +1,227 @@
+<%
+  function faDate(v) {
+    if (!v) return '';
+    const d = new Date(String(v).replace(' ', 'T'));
+    return isNaN(d.getTime()) ? pd(String(v)) : fd(d);
+  }
+  const heroImg = '/assets/images/logo-poster.webp';
+%>
+<!-- Hero -->
+<section class="hero pattern-overlay">
+  <div class="container hero-inner">
+    <div class="reveal is-visible">
+      <span class="hero-eyebrow">
+        <svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg>
+        <%= settings.motto || 'خادمان اهل‌بیت علیهم‌السلام' %>
+      </span>
+      <h1><%= settings.hero_title || settings.site_name || 'حسینیه حضرت موسی بن جعفر (ع)' %></h1>
+      <p class="hero-subtitle"><%= settings.hero_subtitle || settings.about_intro || '' %></p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="/ceremonies">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-calendar"/></svg>
+          <%= settings.hero_cta_primary || 'مراسم پیش‌رو' %>
+        </a>
+        <a class="btn btn-light" href="/about"><%= settings.hero_cta_secondary || 'درباره ما' %></a>
+      </div>
+      <div class="hero-stats" aria-label="اطلاعات کلی حسینیه">
+        <div class="hero-stat"><strong><%= pd(settings.founding_year || '۱۳۲۰') %></strong><span>سال تأسیس</span></div>
+        <div class="hero-stat"><strong><%= settings.location || 'سادات سیوجان' %></strong><span>موقعیت حسینیه</span></div>
+        <div class="hero-stat"><strong><%= pd(ceremonies.length) %></strong><span>برنامهٔ فعال و هفتگی</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal is-visible reveal-delay-1">
+      <div class="hero-card tilt-glare" data-tilt data-tilt-strength="14">
+        <img src="<%= heroImg %>" alt="لوگوی حسینیه حضرت موسی بن جعفر (ع) — سال تأسیس ۱۳۲۰" fetchpriority="high">
+        <span class="hero-card-badge">
+          <svg width="15" height="15" aria-hidden="true"><use href="#i-star"/></svg>
+          از سال <%= pd(settings.founding_year || '۱۳۲۰') %> در خدمت اهل‌بیت علیهم‌السلام
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Qur'an verse — set in Amiri (sacred Arabic face) -->
+<section aria-label="آیهٔ قرآن" style="padding-top:28px">
+  <div class="container">
+    <div class="verse-band reveal">
+      <p class="verse-text" lang="ar" dir="rtl">﴿ رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي ۝ يَفْقَهُوا قَوْلِي ﴾</p>
+      <p class="verse-translation">پروردگارا! سینه‌ام را گشاده کن و کارم را برایم آسان ساز و گره از زبانم بگشا تا سخنم را بفهمند.</p>
+      <span class="verse-source">سورهٔ طه، آیات ۲۵ تا ۲۸ — دعای حضرت موسی (ع)</span>
+    </div>
+  </div>
+</section>
+
+<!-- Quick access -->
+<section class="section" aria-labelledby="quickAccessTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">دسترسی سریع</span>
+        <h2 class="section-title" id="quickAccessTitle">خدمات و بخش‌های اصلی</h2>
+        <p class="section-desc">برای مشاهدهٔ تازه‌ترین اخبار، برنامه‌های مذهبی، تصاویر و راه‌های مشارکت، سریع‌تر به بخش موردنظر برسید.</p>
+      </div>
+    </div>
+    <div class="quick-grid">
+      <a class="quick-card reveal" href="/news">
+        <span class="quick-icon"><svg width="22" height="22" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <h3>اخبار و اطلاعیه‌ها</h3>
+        <p>آخرین اطلاعیه‌ها و گزارش برنامه‌های حسینیه</p>
+      </a>
+      <a class="quick-card reveal reveal-delay-1" href="/ceremonies">
+        <span class="quick-icon"><svg width="22" height="22" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+        <h3>مراسم و مناسبت‌ها</h3>
+        <p>زمان‌بندی عزاداری‌ها، جشن‌ها و محافل قرآنی</p>
+      </a>
+      <a class="quick-card reveal reveal-delay-2" href="/gallery">
+        <span class="quick-icon"><svg width="22" height="22" aria-hidden="true"><use href="#i-image"/></svg></span>
+        <h3>گالری</h3>
+        <p>تصاویر و ویدئوهای مراسم و فضای حسینیه</p>
+      </a>
+      <a class="quick-card reveal reveal-delay-3" href="/donations">
+        <span class="quick-icon"><svg width="22" height="22" aria-hidden="true"><use href="#i-heart"/></svg></span>
+        <h3>نذورات و کمک مردمی</h3>
+        <p>اطلاعات پرداخت و راه‌های مشارکت خیرین</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Latest news -->
+<section class="section section-soft" aria-labelledby="latestNewsTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">تازه‌ترین‌ها</span>
+        <h2 class="section-title" id="latestNewsTitle">آخرین اخبار و اطلاعیه‌ها</h2>
+      </div>
+      <a class="section-link" href="/news">مشاهده همه اخبار <span aria-hidden="true">‹</span></a>
+    </div>
+
+    <% if (news && news.length) { %>
+      <div class="cards-grid cols-3">
+        <% news.forEach(function(item, idx) { %>
+          <article class="news-card reveal reveal-delay-<%= idx %>">
+            <div class="news-card-media">
+              <% if (item.category) { %><span class="badge badge-position"><%= item.category %></span><% } %>
+              <a href="/news/<%= item.slug %>" aria-label="<%= item.title %>">
+                <img src="<%= item.image || '/assets/images/placeholders/news-1.svg' %>" alt="<%= item.title %>" loading="lazy">
+              </a>
+            </div>
+            <div class="news-card-body">
+              <h3 class="news-card-title"><a href="/news/<%= item.slug %>"><%= item.title %></a></h3>
+              <p class="news-card-text"><%= item.summary || '' %></p>
+              <div class="meta-line">
+                <span><%= faDate(item.published_at) %></span>
+              </div>
+              <div class="card-link-row">
+                <a class="section-link" href="/news/<%= item.slug %>">ادامه مطلب <span aria-hidden="true">‹</span></a>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state reveal"><span class="big">✦</span>در حال حاضر خبری منتشر نشده است.</div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Upcoming ceremonies -->
+<section class="section" aria-labelledby="upcomingTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">برنامه‌های حسینیه</span>
+        <h2 class="section-title" id="upcomingTitle">مراسم پیش‌رو و برنامه‌های ثابت</h2>
+      </div>
+      <a class="section-link" href="/ceremonies">همه مراسم <span aria-hidden="true">‹</span></a>
+    </div>
+
+    <% if (ceremonies && ceremonies.length) { %>
+      <div class="ceremony-list">
+        <% ceremonies.forEach(function(c, idx) { %>
+          <article class="ceremony-card reveal reveal-delay-<%= idx % 3 %>">
+            <div class="ceremony-datebox" aria-hidden="true">
+              <% if (c.recurring) { %>
+                <span class="day">✦</span><span class="rest">برنامه ثابت<br>هفتگی</span>
+              <% } else if (c.date) { %>
+                <span class="day"><%= pd(c.date) %></span><span class="rest">تاریخ مراسم</span>
+              <% } else { %>
+                <span class="day">✦</span><span class="rest">به‌زودی</span>
+              <% } %>
+            </div>
+            <div class="ceremony-body">
+              <h3><%= c.title %></h3>
+              <div class="chip-row">
+                <% if (c.type) { %><span class="chip badge-emerald"><%= c.type %></span><% } %>
+                <% if (c.time) { %><span class="chip"><svg width="13" height="13" aria-hidden="true"><use href="#i-clock"/></svg> ساعت <%= pd(c.time) %></span><% } %>
+                <% if (c.location) { %><span class="chip"><svg width="13" height="13" aria-hidden="true"><use href="#i-pin"/></svg> <%= c.location %></span><% } %>
+                <% if (!c.recurring && c.date) { %><span class="chip"><svg width="13" height="13" aria-hidden="true"><use href="#i-calendar"/></svg> <%= pd(c.date) %></span><% } %>
+              </div>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state reveal"><span class="big">✦</span>برنامه‌ای برای نمایش وجود ندارد.</div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Gallery preview -->
+<section class="section section-soft" aria-labelledby="homeGalleryTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">گالری حسینیه</span>
+        <h2 class="section-title" id="homeGalleryTitle">تصاویری از فضای معنوی حسینیه</h2>
+      </div>
+      <a class="section-link" href="/gallery">مشاهده گالری کامل <span aria-hidden="true">‹</span></a>
+    </div>
+
+    <% if (gallery && gallery.length) { %>
+      <div class="gallery-grid">
+        <% gallery.forEach(function(g) { %>
+          <button
+            class="gallery-item reveal"
+            type="button"
+            data-lightbox
+            data-type="<%= g.type || 'image' %>"
+            data-src="<%= g.type === 'video' ? (g.video_url || g.file_path || '') : (g.file_path || '/assets/images/placeholders/gallery-1.svg') %>"
+            data-poster="<%= g.file_path || '' %>"
+            data-title="<%= g.title || '' %>"
+            aria-label="نمایش <%= (g.type === 'video' ? 'ویدئو' : 'تصویر') %>: <%= g.title || '' %>"
+          >
+            <% if (g.type === 'video') { %>
+              <img src="<%= g.file_path || '/assets/images/placeholders/gallery-2.svg' %>" alt="<%= g.title || '' %>" loading="lazy">
+              <span class="play-badge" aria-hidden="true">▶</span>
+            <% } else { %>
+              <img src="<%= g.file_path || '/assets/images/placeholders/gallery-1.svg' %>" alt="<%= g.title || '' %>" loading="lazy">
+            <% } %>
+            <span class="gallery-caption"><span><%= g.title || '' %></span><span aria-hidden="true">⤢</span></span>
+          </button>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state reveal"><span class="big">✦</span>تصویری در گالری ثبت نشده است.</div>
+    <% } %>
+  </div>
+</section>
+
+<!-- Donation CTA -->
+<section class="section" style="padding-top:0" aria-labelledby="ctaTitle">
+  <div class="container">
+    <div class="cta-band pattern-overlay reveal">
+      <div style="position:relative;z-index:1">
+        <h2 id="ctaTitle">مشارکت در عمران و خدمات حسینیه</h2>
+        <p>کمک‌ها و نذورات شما صرف نگهداری، برنامه‌های فرهنگی و خدمات‌رسانی به اهالی و زائران می‌شود.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="/donations"><svg width="16" height="16" aria-hidden="true"><use href="#i-heart"/></svg> مشاهده راه‌های پرداخت</a>
+          <a class="btn btn-light" href="/contact">تماس با دفتر حسینیه</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

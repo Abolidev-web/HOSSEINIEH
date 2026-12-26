@@ -1,0 +1,138 @@
+<%
+  function parseMethods(raw) {
+    if (!raw) return [];
+    try {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed.map(p => {
+          if (typeof p === 'string') return { name: '', value: p };
+          return { name: p.name || '', value: p.value || '' };
+        }).filter(p => p.value);
+      }
+    } catch (e) { /* fall through to plain text */ }
+    return String(raw).split(/\n+/).map(line => {
+      const idx = line.indexOf(':');
+      if (idx > 0) return { name: line.slice(0, idx).trim(), value: line.slice(idx + 1).trim() };
+      const dash = line.indexOf(' - ');
+      if (dash > 0) return { name: line.slice(0, dash).trim(), value: line.slice(dash + 3).trim() };
+      return { name: '', value: line.trim() };
+    }).filter(p => p.value);
+  }
+%>
+<section class="page-hero pattern-overlay">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a><span class="sep">/</span><span aria-current="page">نذورات و کمک‌های مردمی</span>
+    </nav>
+    <h1>نذورات و کمک‌های مردمی</h1>
+    <p><%= settings.donation_intro || 'مشارکت خیران و عزاداران، چراغ حسینیه را روشن نگه می‌دارد.' %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <% if (donations && donations.length) { %>
+      <div class="cards-grid donations-grid">
+        <% donations.forEach(function(d, idx) { %>
+          <article class="donation-card reveal reveal-delay-<%= idx % 3 %>">
+            <div>
+              <h3><%= d.title %></h3>
+              <% if (d.description) { %><p style="margin:6px 0 0;color:var(--muted)"><%= d.description %></p><% } %>
+            </div>
+
+            <% if (d.account_info) { %>
+              <div class="pay-box">
+                <span class="label">شماره حساب / کارت</span>
+                <span class="value"><%= d.account_info %></span>
+                <button class="copy-btn" type="button" data-copy="<%= d.account_info %>" aria-label="کپی اطلاعات حساب">
+                  <svg width="13" height="13" aria-hidden="true"><use href="#i-copy"/></svg> کپی
+                </button>
+              </div>
+            <% } %>
+
+            <% const methods = parseMethods(d.payment_methods); %>
+            <% const findM = (kw) => ((methods.find(m => (m.name || '').indexOf(kw) !== -1) || {}).value || ''); %>
+            <% const cardVal = findM('کارت'), acctVal = findM('حساب'), shebaVal = findM('شبا'); %>
+            <% const fmt4 = (v) => String(v || '').replace(/\D/g, '').replace(/(\d{4})(?=\d)/g, '$1 '); %>
+            <% const fmtSheba = (v) => String(v || '').replace(/\s/g, '').toUpperCase().replace(/(.{4})/g, '$1 ').trim(); %>
+            <% if (cardVal) { %>
+              <div class="bank-card-wrap">
+                <div class="bank-card tilt-glare" data-tilt data-tilt-strength="12" role="group" aria-label="کارت بانکی حسینیه حضرت موسی بن جعفر (ع)">
+                  <div class="bank-head">
+                    <div class="bank-brand">
+                      <span class="bank-title">حسینیه حضرت موسی بن جعفر (ع)</span>
+                      <span class="bank-bank">بانک ملی ایران</span>
+                    </div>
+                    <svg class="bank-wave" viewBox="0 0 22 24" fill="none" aria-hidden="true"><path d="M7 8.5a5 5 0 0 0 0 7M11.5 5a9.5 9.5 0 0 0 0 14M16 1.5a14 14 0 0 0 0 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="bank-chiprow"><div class="bank-chip" aria-hidden="true"></div></div>
+                  <div class="bank-number-row" dir="ltr">
+                    <span class="bank-number"><%= fmt4(cardVal) %></span>
+                    <button class="copy-btn bank-copy" type="button" data-copy="<%= String(cardVal).replace(/\D/g, '') %>" aria-label="کپی شماره کارت"><svg width="13" height="13" aria-hidden="true"><use href="#i-copy"/></svg> کپی</button>
+                  </div>
+                  <% if (acctVal) { %>
+                    <div class="bank-detail">
+                      <span class="bank-detail-label">شماره حساب</span>
+                      <span class="bank-detail-val" dir="ltr"><%= acctVal %></span>
+                      <button class="copy-btn bank-copy" type="button" data-copy="<%= acctVal %>" aria-label="کپی شماره حساب"><svg width="13" height="13" aria-hidden="true"><use href="#i-copy"/></svg> کپی</button>
+                    </div>
+                  <% } %>
+                  <% if (shebaVal) { %>
+                    <div class="bank-detail">
+                      <span class="bank-detail-label">شماره شبا</span>
+                      <span class="bank-detail-val bank-sheba" dir="ltr"><%= fmtSheba(shebaVal) %></span>
+                      <button class="copy-btn bank-copy" type="button" data-copy="<%= String(shebaVal).replace(/\s/g, '') %>" aria-label="کپی شماره شبا"><svg width="13" height="13" aria-hidden="true"><use href="#i-copy"/></svg> کپی</button>
+                    </div>
+                  <% } %>
+                  <div class="bank-holder">دارنده کارت: حسینیه حضرت موسی بن جعفر (ع) • سادات سیوجان</div>
+                </div>
+                <p class="bank-hint">کارت را با موس حرکت دهید • برای کپی هر شماره، دکمهٔ «کپی» کنار آن را بزنید</p>
+              </div>
+            <% } else if (methods.length) { %>
+              <div style="display:grid;gap:9px">
+                <% methods.forEach(function(m) { %>
+                  <div class="pay-box" style="padding:11px 14px">
+                    <% if (m.name) { %><span class="label"><%= m.name %></span><% } %>
+                    <span class="value"><%= m.value %></span>
+                    <button class="copy-btn" type="button" data-copy="<%= m.value %>" aria-label="کپی اطلاعات پرداخت">
+                      <svg width="13" height="13" aria-hidden="true"><use href="#i-copy"/></svg> کپی
+                    </button>
+                  </div>
+                <% }); %>
+              </div>
+            <% } %>
+
+            <% if (d.qr_image) { %>
+              <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+                <img class="qr-img" src="<%= d.qr_image %>" alt="کد پرداخت <%= d.title %>" loading="lazy">
+                <span style="color:var(--muted);font-size:.9rem">برای پرداخت سریع، کد را با موبایل اسکن کنید.</span>
+              </div>
+            <% } %>
+
+            <p style="margin:0;color:#8a7a45;font-size:.82rem;background:var(--gold-100);border:1px solid rgba(212,175,95,.4);border-radius:14px;padding:10px 13px">
+              اطلاعات پرداخت این بخش توسط مدیریت حسینیه قابل به‌روزرسانی است؛ پیش از واریز، صحت شماره‌ها را بررسی کنید.
+            </p>
+          </article>
+        <% }); %>
+      </div>
+    <% } else { %>
+      <div class="empty-state reveal"><span class="big">✦</span>در حال حاضر اطلاعاتی برای کمک و نذورات ثبت نشده است.</div>
+    <% } %>
+
+    <div class="cta-band pattern-overlay reveal" style="margin-top:34px">
+      <div style="position:relative;z-index:1">
+        <h2>برای مشارکت یا هماهنگی نذر با ما در تماس باشید</h2>
+        <p>برای نذورات مناسبتی یا هماهنگی اطعام، دفتر حسینیه آمادهٔ پاسخ‌گویی است.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="/contact">تماس و ارسال پیام</a>
+          <% if (settings.contact_phone) { %>
+            <a class="btn btn-light" href="<%= phoneHref(settings.contact_phone) %>">
+              <svg width="15" height="15" aria-hidden="true"><use href="#i-phone"/></svg>
+              <span dir="ltr"><%= settings.contact_phone %></span>
+            </a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

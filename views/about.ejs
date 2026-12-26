@@ -1,0 +1,104 @@
+<%
+  let values = [];
+  try { values = JSON.parse(settings.about_values || '[]'); } catch (e) { values = []; }
+  const iconMap = { mosque: 'i-star', heart: 'i-heart', book: 'i-book', users: 'i-users' };
+  function paras(text) {
+    return String(text || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+  }
+%>
+<section class="page-hero pattern-overlay">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a><span class="sep">/</span><span aria-current="page">درباره حسینیه</span>
+    </nav>
+    <h1>درباره حسینیه و تاریخچه</h1>
+    <p><%= settings.about_intro || '' %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-layout">
+    <div class="article-card reveal" style="padding:28px 22px">
+      <span class="eyebrow">تاریخچه حسینیه</span>
+      <h2 class="section-title">از سال <%= pd(settings.founding_year || '۱۳۲۰') %> در کنار اهالی سادات سیوجان</h2>
+      <div class="about-text">
+        <% paras(settings.about_history).forEach(function(p) { %>
+          <p><%= p %></p>
+        <% }); %>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+      <span class="eyebrow">رسالت ما</span>
+      <div class="about-text" style="margin-top:10px">
+        <% paras(settings.about_mission).forEach(function(p) { %>
+          <p><%= p %></p>
+        <% }); %>
+      </div>
+    </div>
+
+    <aside class="article-card reveal reveal-delay-1" style="padding:26px 22px" aria-labelledby="timelineTitle">
+      <span class="eyebrow">سیر تاریخی</span>
+      <h2 class="section-title" id="timelineTitle" style="font-size:1.35rem">خط زمانی حسینیه</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year"><%= pd(settings.founding_year || '۱۳۲۰') %></div>
+          <p>تأسیس و بنای اولیهٔ حسینیه به همت خیران و اهالی متدین سادات سیوجان.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">دهه‌های بعد</div>
+          <p>بازسازی، گسترش فضای شبستان و شکل‌گیری برنامه‌های ثابت هفتگی و مناسبتی.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">امروز</div>
+          <p>میزبان مجالس عزاداری، جشن‌های مذهبی، محافل قرآنی و برنامه‌های فرهنگی منطقه.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year"><%= pd(jy) %></div>
+          <p>ادامهٔ مسیر خدمت با همت هیئت‌امنا، خادمان و مشارکت مردم شریف سادات سیوجان.</p>
+        </div>
+      </div>
+      <div style="margin-top:22px;display:grid;gap:10px">
+        <a class="btn btn-primary btn-block" href="/ceremonies">مشاهده برنامه‌های حسینیه</a>
+        <a class="btn btn-outline btn-block" href="/gallery">تماشای گالری تصاویر</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<% if (values.length) { %>
+<section class="section section-soft" style="padding-top:10px" aria-labelledby="valuesTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">ارزش‌های حسینیه</span>
+        <h2 class="section-title" id="valuesTitle">چهار رکن فعالیت ما</h2>
+      </div>
+    </div>
+    <div class="values-grid">
+      <% values.forEach(function(v, idx) { %>
+        <div class="info-card reveal reveal-delay-<%= idx %>" style="display:block">
+          <span class="quick-icon" style="margin-bottom:12px">
+            <svg width="22" height="22" aria-hidden="true"><use href="#<%= iconMap[v.icon] || 'i-star' %>"/></svg>
+          </span>
+          <h3 style="margin:0 0 5px;color:var(--emerald-950)"><%= v.title || '' %></h3>
+          <p style="margin:0;color:var(--muted);font-size:.9rem"><%= v.text || '' %></p>
+        </div>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="cta-band pattern-overlay reveal">
+      <div style="position:relative;z-index:1">
+        <h2>به جمع خادمان و عزاداران حسینیه بپیوندید</h2>
+        <p>برای اطلاع از برنامه‌ها، ارسال پیشنهاد یا مشارکت در امور حسینیه با ما در ارتباط باشید.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="/contact">ارتباط با ما</a>
+          <a class="btn btn-light" href="/donations">نذورات و کمک‌های مردمی</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

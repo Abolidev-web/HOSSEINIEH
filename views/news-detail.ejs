@@ -1,0 +1,68 @@
+<%
+  function faDate(v) {
+    if (!v) return '';
+    const d = new Date(String(v).replace(' ', 'T'));
+    return isNaN(d.getTime()) ? pd(String(v)) : fd(d);
+  }
+  const paras = String(item.body || item.summary || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+%>
+<section class="page-hero pattern-overlay">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a><span class="sep">/</span>
+      <a href="/news">اخبار و اطلاعیه‌ها</a><span class="sep">/</span>
+      <span aria-current="page"><%= item.title %></span>
+    </nav>
+    <h1 style="font-size:clamp(1.45rem,4.5vw,2.2rem)"><%= item.title %></h1>
+    <div class="meta-line" style="color:#cfe4dc">
+      <% if (item.category) { %><span class="badge"><%= item.category %></span><% } %>
+      <span><%= faDate(item.published_at) %></span>
+      <% if (item.author) { %><span>نویسنده: <%= item.author %></span><% } %>
+      <span>بازدید: <%= pd(item.views || 0) %></span>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" style="max-width:920px">
+    <article class="article-card reveal">
+      <% if (item.image) { %>
+        <div class="article-hero-media">
+          <img src="<%= item.image %>" alt="<%= item.title %>">
+        </div>
+      <% } %>
+      <div class="article-body">
+        <div class="article-text">
+          <% paras.forEach(function(p) { %>
+            <p><%= p %></p>
+          <% }); %>
+        </div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+        <div class="card-link-row" style="margin-top:0">
+          <a class="btn btn-outline btn-sm" href="/news">بازگشت به فهرست اخبار</a>
+          <a class="btn btn-primary btn-sm" href="/ceremonies">مشاهده مراسم</a>
+        </div>
+      </div>
+    </article>
+
+    <% if (related && related.length) { %>
+      <h2 class="section-title reveal" style="margin-top:36px;font-size:1.45rem">خبرهای مرتبط</h2>
+      <div class="cards-grid" style="margin-top:16px">
+        <% related.forEach(function(r) { %>
+          <article class="news-card reveal">
+            <div class="news-card-media">
+              <% if (r.category) { %><span class="badge badge-position"><%= r.category %></span><% } %>
+              <a href="/news/<%= r.slug %>" aria-label="<%= r.title %>">
+                <img src="<%= r.image || '/assets/images/placeholders/news-2.svg' %>" alt="<%= r.title %>" loading="lazy">
+              </a>
+            </div>
+            <div class="news-card-body">
+              <h3 class="news-card-title"><a href="/news/<%= r.slug %>"><%= r.title %></a></h3>
+              <a class="section-link" href="/news/<%= r.slug %>">ادامه مطلب <span aria-hidden="true">‹</span></a>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </div>
+</section>

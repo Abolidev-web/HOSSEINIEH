@@ -1,0 +1,105 @@
+<section class="page-hero pattern-overlay">
+  <div class="container page-hero-inner">
+    <nav class="breadcrumb" aria-label="مسیر صفحه">
+      <a href="/">خانه</a><span class="sep">/</span><span aria-current="page">ارتباط با ما</span>
+    </nav>
+    <h1>ارتباط با حسینیه</h1>
+    <p>برای هماهنگی برنامه‌ها، نذورات یا اطلاع از امور حسینیه، از راه‌های زیر با ما در ارتباط باشید.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-layout">
+    <div style="display:grid;gap:14px;align-content:start">
+      <% if (settings.contact_address) { %>
+        <div class="info-card reveal">
+          <span class="info-icon"><svg width="21" height="21" aria-hidden="true"><use href="#i-pin"/></svg></span>
+          <div>
+            <h3>نشانی حسینیه</h3>
+            <p><%= settings.contact_address %></p>
+            <% if (settings.contact_map_url) { %>
+              <p style="margin-top:5px"><a href="<%= settings.contact_map_url %>" target="_blank" rel="noopener">مشاهده روی نقشه <span aria-hidden="true">‹</span></a></p>
+            <% } %>
+          </div>
+        </div>
+      <% } %>
+
+      <% if (settings.contact_phone) { %>
+        <div class="info-card reveal reveal-delay-1">
+          <span class="info-icon"><svg width="21" height="21" aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <div>
+            <h3>تلفن تماس</h3>
+            <p><a href="<%= phoneHref(settings.contact_phone) %>"><span dir="ltr"><%= settings.contact_phone %></span></a></p>
+          </div>
+        </div>
+      <% } %>
+
+
+      <div class="info-card reveal reveal-delay-2">
+        <span class="info-icon"><svg width="21" height="21" aria-hidden="true"><use href="#i-send"/></svg></span>
+        <div>
+          <h3>شبکه‌های اجتماعی</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+            <% if (settings.contact_eitaa) { %><a class="social-chip" style="color:var(--emerald-800);border-color:var(--line);background:var(--emerald-50)" href="<%= settings.contact_eitaa %>" target="_blank" rel="noopener">ایتا</a><% } %>
+            <% if (settings.contact_rubika) { %><a class="social-chip" style="color:var(--emerald-800);border-color:var(--line);background:var(--emerald-50)" href="<%= settings.contact_rubika %>" target="_blank" rel="noopener">روبیکا</a><% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-card reveal reveal-delay-1">
+      <span class="eyebrow">ارسال پیام</span>
+      <h2 class="section-title" style="font-size:1.45rem;margin-bottom:12px">فرم تماس با دفتر حسینیه</h2>
+      <p style="color:var(--muted);margin:0 0 16px">پیام شما مستقیم در پنل مدیریت حسینیه ثبت می‌شود و توسط مدیر بررسی خواهد شد:</p>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+        <% if (settings.contact_phone) { %>
+          <a class="btn btn-gold" style="flex:1" href="<%= phoneHref(settings.contact_phone) %>">
+            <svg width="15" height="15" aria-hidden="true"><use href="#i-phone"/></svg>
+            تماس: <span dir="ltr"><%= settings.contact_phone %></span>
+          </a>
+        <% } %>
+        <% if (settings.contact_eitaa) { %>
+          <a class="btn btn-primary" style="flex:1" href="<%= settings.contact_eitaa %>" target="_blank" rel="noopener">
+            <svg width="15" height="15" aria-hidden="true"><use href="#i-send"/></svg>
+            ایتا
+          </a>
+        <% } %>
+        <% if (settings.contact_rubika) { %>
+          <a class="btn btn-primary" style="flex:1" href="<%= settings.contact_rubika %>" target="_blank" rel="noopener">
+            <svg width="15" height="15" aria-hidden="true"><use href="#i-send"/></svg>
+            روبیکا
+          </a>
+        <% } %>
+      </div>
+
+      <div class="alert" id="contactAlert" role="alert" aria-live="polite"></div>
+
+      <form id="contactForm" action="/api/contact" method="post" novalidate style="margin-top:16px">
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfName">نام و نام خانوادگی <span class="req">*</span></label>
+            <input class="input" id="cfName" name="name" type="text" placeholder="نام شما" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="cfPhone">شماره تماس</label>
+            <input class="input" id="cfPhone" name="phone" type="tel" placeholder="۰۹۱۲…" autocomplete="tel" inputmode="tel">
+          </div>
+          <div class="field">
+            <label for="cfSubject">موضوع پیام</label>
+            <input class="input" id="cfSubject" name="subject" type="text" placeholder="موضوع پیام شما" maxlength="160">
+          </div>
+          <div class="field field-full">
+            <label for="cfMessage">متن پیام <span class="req">*</span></label>
+            <textarea class="input" id="cfMessage" name="message" placeholder="پیام خود را بنویسید…" required maxlength="4000"></textarea>
+            <div class="form-note">پیام شما پس از ارسال در پنل مدیریت حسینیه ثبت و بررسی می‌شود.</div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:18px">
+          <svg width="16" height="16" aria-hidden="true"><use href="#i-send"/></svg>
+          ارسال پیام
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
