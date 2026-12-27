@@ -293,7 +293,10 @@
           }
         })
         .catch(function () {
-          showContactAlert('ارتباط با سرور برقرار نشد. لطفاً دقایقی دیگر تلاش کنید.', false);
+          var isStatic = /github\.io$/.test(window.location.hostname);
+          showContactAlert(isStatic
+            ? 'ارسال فرم در نسخه آنلاین فعال نیست؛ لطفاً با دکمه تماس یا ایتا و روبیکا در همین صفحه پیام دهید.'
+            : 'ارتباط با سرور برقرار نشد. لطفاً دقایقی دیگر تلاش کنید.', false);
         })
         .finally(function () {
           if (btn) { btn.disabled = false; btn.innerHTML = old; }

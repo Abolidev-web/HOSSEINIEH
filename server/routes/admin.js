@@ -53,20 +53,32 @@ router.use(requireAuth);
 // sync with edits made in the live preview panel, so announcements written
 // on the phone can be published to the public site by committing that file.
 const CONTENT_FILE = path.join(__dirname, '..', '..', 'site-content.json');
+const MIRROR_DIR = path.join(__dirname, '..', '..', 'public', 'assets', 'images', 'user-uploads');
+function mirrorUpload(rel) {
+  if (!rel || !String(rel).startsWith('/uploads/')) return rel || '';
+  try {
+    const src = path.join(__dirname, '..', '..', 'public', 'uploads', path.basename(rel));
+    if (!fs.existsSync(src)) return rel;
+    fs.mkdirSync(MIRROR_DIR, { recursive: true });
+    const dest = path.join(MIRROR_DIR, path.basename(rel));
+    if (!fs.existsSync(dest)) fs.copyFileSync(src, dest);
+    return '/assets/images/user-uploads/' + path.basename(rel);
+  } catch (e) { return rel; }
+}
 function syncContentFile() {
   try {
     const settings = {};
-    for (const k of ['contact_phone', 'contact_eitaa', 'contact_rubika', 'contact_address', 'location']) {
-      const row = db.prepare('SELECT value FROM settings WHERE key=?').get(k);
-      if (row) settings[k] = row.value;
-    }
+    for (const r of db.prepare('SELECT key, value FROM settings').all()) settings[r.key] = r.value;
     const content = {
       settings,
-      news: db.prepare('SELECT title,summary,body,image,category,author,published_at,status FROM news ORDER BY id').all(),
-      ceremonies: db.prepare('SELECT title,description,type,date,time,location,recurring FROM ceremonies ORDER BY id').all(),
-      gallery: db.prepare('SELECT title,description,type,file_path,sort_order FROM gallery ORDER BY sort_order,id').all(),
-      donations: db.prepare('SELECT title,description,account_info,payment_methods,sort_order FROM donations ORDER BY sort_order,id').all()
-        .map(d => { let pm = d.payment_methods; try { pm = JSON.parse(pm || '[]'); } catch (e) {} return { ...d, payment_methods: pm }; })
+      news: db.prepare('SELECT title,summary,body,image,category,author,published_at,status FROM news ORDER BY id').all()
+        .map(n => ({ ...n, image: mirrorUpload(n.image) })),
+      ceremonies: db.prepare('SELECT title,description,type,date,time,location,recurring,image,status FROM ceremonies ORDER BY id').all()
+        .map(c => ({ ...c, image: mirrorUpload(c.image) })),
+      gallery: db.prepare('SELECT title,description,type,file_path,video_url,sort_order FROM gallery ORDER BY sort_order,id').all()
+        .map(g => ({ ...g, file_path: mirrorUpload(g.file_path) })),
+      donations: db.prepare('SELECT title,description,account_info,payment_methods,qr_image,sort_order FROM donations ORDER BY sort_order,id').all()
+        .map(d => { let pm = d.payment_methods; try { pm = JSON.parse(pm || '[]'); } catch (e) {} return { ...d, payment_methods: pm, qr_image: mirrorUpload(d.qr_image) }; })
     };
     fs.writeFileSync(CONTENT_FILE, JSON.stringify(content, null, 2) + '\n', 'utf8');
   } catch (e) { /* never break an admin request because of the sync copy */ }
@@ -336,6 +348,8 @@ router.put('/admins/:id', express.json(), (req, res) => {
   const id = +req.params.id;
   const item = db.prepare('SELECT * FROM admins WHERE id=?').get(id);
   if (!item) return res.status(404).json({ error: 'یافت نشد.' });
+  const myId = req.session ? req.session.adminId : req.adminId;
+  if (id === 1 && myId !== 1) return res.status(403).json({ error: 'حساب مدیر اصلی فقط توسط خودش قابل تغییر است.' });
   const { username, full_name, password } = req.body || {};
   if (username !== undefined) {
     const uname = String(username).trim();
@@ -353,6 +367,7 @@ router.put('/admins/:id', express.json(), (req, res) => {
   res.json({ ok: true });
 });
 router.delete('/admins/:id', (req, res) => {
+  if (+req.params.id === 1) return res.status(400).json({ error: 'حساب مدیر اصلی قابل حذف نیست.' });
   if (+req.params.id === req.session.adminId) return res.status(400).json({ error: 'نمی‌توانید حساب خود را حذف کنید.' });
   db.prepare('DELETE FROM admins WHERE id=?').run(+req.params.id);
   res.json({ ok: true });
