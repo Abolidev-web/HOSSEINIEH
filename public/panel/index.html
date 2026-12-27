@@ -68,22 +68,6 @@
     <input class="input ltr" id="passInput" type="password" dir="ltr" autocomplete="current-password" placeholder="رمز عبور">
     <button class="btn btn-primary btn-block" id="loginBtn" type="button">ورود به پنل</button>
     <div class="msg" id="loginMsg"></div>
-    <details>
-      <summary>اتصال به گیت‌هاب (فقط برای انتشار از همین صفحه — اختیاری)</summary>
-      <p class="note">در پیش‌نمایش برنامه، ذخیره مستقیم با همین نام کاربری و رمز انجام می‌شود و نیازی به توکن نیست. اگر می‌خواهید از همین صفحه (لینک گیت‌هاب) هم منتشر کنید، یک بار توکن گیت‌هاب را اینجا وارد کنید:</p>
-      <ol>
-        <li>در مرورگر گوشی وارد <code>github.com</code> شوید و با حساب مدیر وارد شوید.</li>
-        <li>روی عکس پروفایل بزنید ← <b>Settings</b></li>
-        <li>پایین منوی سمت چپ: <b>Developer settings</b> ← <b>Personal access tokens</b> ← <b>Fine-grained tokens</b> ← <b>Generate new token</b></li>
-        <li>نام توکن: <code>Hosseinieh Panel</code> — مدت اعتبار: <b>۱ سال</b></li>
-        <li>بخش Repository access: گزینهٔ <b>Only select repositories</b> و مخزن <code>HOSSEINIEH</code> را انتخاب کنید.</li>
-        <li>بخش Permissions ← Repository permissions ← <b>Contents</b> ← <b>Read and write</b></li>
-        <li>دکمهٔ <b>Generate token</b> را بزنید، توکن را کپی کنید و در کادر زیر بچسبانید.</li>
-      </ol>
-      <label for="tokenInput">توکن گیت‌هاب (اختیاری)</label>
-      <input class="input ltr" id="tokenInput" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_...">
-      <p class="note">توکن مثل کلید خانهٔ سایت است؛ آن را به هیچ‌کس ندهید و در هیچ چتی ارسال نکنید.</p>
-    </details>
   </section>
 
   <!-- App -->
@@ -196,7 +180,7 @@
     });
   }
   var token = localStorage.getItem(TOKEN_KEY) || '';
-  var SHA = '', CONTENT = null;
+  var SHA = '', CONTENT = null, LOGIN_PASS = '';
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -311,13 +295,23 @@
     CONTENT.settings.location = $('sLocation').value.trim();
   }
 
-  function save() {
-    collectSettings();
-    if (!token) {
-      $('saveMsg').textContent = 'برای انتشار از این صفحه، توکن را در بخش «اتصال به گیت‌هاب» هنگام ورود وارد کنید؛ در پیش‌نمایش برنامه با همین نام کاربری و رمز مستقیم ذخیره می‌شود.';
-      return;
-    }
-    var btn = $('saveBtn'), msg = $('saveMsg');
+  function serverSave() {
+    if (!LOGIN_PASS) return Promise.resolve(false);
+    return fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: ADMIN_USER, password: LOGIN_PASS })
+    }).then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (j) {
+        if (!j || !j.ok || !j.token) return false;
+        return fetch('/api/admin/content', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'X-Admin-Token': j.token },
+          body: JSON.stringify(CONTENT)
+        }).then(function (r) { return r.ok; }).catch(function () { return false; });
+      }).catch(function () { return false; });
+  }
+  function githubSave(btn, msg) {
     btn.disabled = true; msg.textContent = 'در حال ذخیره و انتشار...';
     api(contentsUrl(), {
       method: 'PUT',
@@ -332,13 +326,23 @@
       btn.disabled = false;
       if (!r.ok) { msg.textContent = 'ذخیره نشد (خطای ' + r.status + '). دوباره تلاش کنید.'; return; }
       SHA = r.json.content && r.json.content.sha ? r.json.content.sha : SHA;
-      msg.textContent = 'ذخیره شد ✓ سایت تا چند دقیقه دیگر به‌روز می‌شود.';
+      msg.textContent = 'منتشر شد ✓ سایت تا چند دقیقه دیگر به‌روز می‌شود.';
     }).catch(function () {
       btn.disabled = false;
       msg.textContent = 'ارتباط با گیت‌هاب برقرار نشد. اینترنت را بررسی کنید.';
     });
   }
-
+  function save() {
+    collectSettings();
+    var btn = $('saveBtn'), msg = $('saveMsg');
+    btn.disabled = true; msg.textContent = 'در حال انتشار...';
+    serverSave().then(function (ok) {
+      if (ok) { btn.disabled = false; msg.textContent = 'منتشر شد ✓ در سایت قرار گرفت.'; return; }
+      if (token) { githubSave(btn, msg); return; }
+      btn.disabled = false;
+      msg.textContent = 'ذخیره نشد؛ همین صفحه را در پیش‌نمایش برنامه باز کنید تا انتشار مستقیم انجام شود.';
+    });
+  }
   // Tabs
   document.querySelectorAll('.tab-btn').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -417,7 +421,8 @@
   function doLogin() {
     var u = $('userInput').value.trim();
     var pw = $('passInput').value;
-    token = $('tokenInput').value.trim();
+    token = localStorage.getItem(TOKEN_KEY) || '';
+    LOGIN_PASS = pw;
     if (u !== ADMIN_USER) { showMsg($('loginMsg'), 'نام کاربری یا رمز عبور اشتباه است.', false); return; }
     $('loginBtn').disabled = true;
     sha256hex(pw).then(function (h) {
@@ -433,14 +438,11 @@
         $('loginBtn').disabled = false;
       }).catch(function (err) {
         $('loginBtn').disabled = false;
-        showMsg($('loginMsg'), err.message === 'token'
-          ? 'توکن گیت‌هاب درست کار نمی‌کند؛ آن را بررسی کنید یا خالی بگذارید.'
-          : 'ارتباط با گیت‌هاب برقرار نشد. اینترنت را بررسی کنید.', false);
+        showMsg($('loginMsg'), 'ارتباط با گیت‌هاب برقرار نشد. اینترنت را بررسی کنید.', false);
       });
     });
   }
   $('loginBtn').addEventListener('click', doLogin);
-  $('tokenInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
   $('passInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
   $('userInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); });
   $('logoutBtn').addEventListener('click', function () {
@@ -448,7 +450,6 @@
     location.reload();
   });
 
-  if (token) $('tokenInput').value = token;
 })();
 </script>
 </body>
