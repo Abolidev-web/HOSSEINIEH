@@ -337,7 +337,7 @@ router.get('/admins', (req, res) => {
 router.post('/admins', express.json(), (req, res) => {
   const { username, full_name, password } = req.body || {};
   if (!username || !username.trim()) return res.status(400).json({ error: 'نام‌کاربری الزامی است.' });
-  if (username.trim().length > 50 || /\s/.test(username.trim())) return res.status(400).json({ error: 'نام‌کاربری باید حداکثر ۵۰ کاراکتر و بدون فاصله باشد.' });
+  if (/\s/.test(username.trim())) return res.status(400).json({ error: 'نام‌کاربری نباید فاصله داشته باشد.' });
   if (!password || password.length < 6) return res.status(400).json({ error: 'رمز عبور باید حداقل ۶ کاراکتر باشد.' });
   if (db.prepare('SELECT 1 FROM admins WHERE username=?').get(username.trim())) {
     return res.status(400).json({ error: 'این نام‌کاربری قبلاً ثبت شده است.' });
@@ -356,7 +356,7 @@ router.put('/admins/:id', express.json(), (req, res) => {
   if (username !== undefined) {
     const uname = String(username).trim();
     if (!uname) return res.status(400).json({ error: 'نام‌کاربری نمی‌تواند خالی باشد.' });
-    if (uname.length > 50 || /\s/.test(uname)) return res.status(400).json({ error: 'نام‌کاربری باید حداکثر ۵۰ کاراکتر و بدون فاصله باشد.' });
+    if (/\s/.test(uname)) return res.status(400).json({ error: 'نام‌کاربری نباید فاصله داشته باشد.' });
     const dup = db.prepare('SELECT 1 FROM admins WHERE username=? AND id<>?').get(uname, id);
     if (dup) return res.status(400).json({ error: 'این نام‌کاربری قبلاً ثبت شده است.' });
     if (uname !== item.username) db.prepare('UPDATE admins SET username=? WHERE id=?').run(uname, id);
