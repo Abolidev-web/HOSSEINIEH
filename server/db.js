@@ -102,6 +102,8 @@ function initSchema() {
     CREATE INDEX IF NOT EXISTS idx_ceremonies_status ON ceremonies(status);
     CREATE INDEX IF NOT EXISTS idx_gallery_type ON gallery(type);
   `);
+  // Rubika was removed from the site; purge any legacy setting row.
+  db.prepare("DELETE FROM settings WHERE key = 'contact_rubika'").run();
 }
 
 /* --------------------------- Settings helpers --------------------------- */
@@ -153,8 +155,7 @@ function seed() {
       ']',
     contact_address: 'روستای سادات سیوجان خیابان جمهوری جنب مسجد جامع',
     contact_phone: '09155624955',
-    contact_eitaa: 'https://eitaa.com',
-    contact_rubika: 'https://rubika.ir',
+    contact_eitaa: 'https://eitaa.com/joinchat/2772566496C4211481790',
     contact_map_url: '',
     donation_intro: 'مشارکت‌های خیران و عزاداران، چراغ این حسینیه را روشن نگه می‌دارد. نذورات و کمک‌های شما صرف امور عمرانی، خدمات‌رسانی و برنامه‌های فرهنگی می‌شود.',
     footer_about: 'حسینیه حضرت موسی بن جعفر (ع)، میعادگاه دوستداران اهل‌بیت علیهم‌السلام در سادات سیوجان از سال ۱۳۲۰.',
