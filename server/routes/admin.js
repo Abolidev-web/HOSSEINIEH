@@ -78,6 +78,66 @@ router.use((req, res, next) => {
   next();
 });
 
+/* Bulk content replace (used by the phone panel in the live preview):
+   replaces news/ceremonies/gallery/donations + settings from one JSON
+   payload, then the sync middleware above writes site-content.json. */
+router.put('/content', express.json({ limit: '2mb' }), (req, res) => {
+  const c = req.body || {};
+  const nowStr = new Date().toISOString().slice(0, 19).replace('T', ' ');
+  try {
+    db.exec('BEGIN');
+    if (c.settings && typeof c.settings === 'object') {
+      for (const [k, v] of Object.entries(c.settings)) setSetting(k, v == null ? '' : String(v));
+    }
+    if (Array.isArray(c.news)) {
+      db.prepare('DELETE FROM news').run();
+      const ins = db.prepare(`INSERT INTO news(slug,title,summary,body,image,category,author,published_at,status,views)
+        VALUES(?,?,?,?,?,?,?,?,?,0)`);
+      for (const n of c.news) {
+        if (!n || !n.title) continue;
+        ins.run(uniqueSlug(String(n.title)), String(n.title), n.summary || '', n.body || '', n.image || '',
+          n.category || 'اطلاعیه', n.author || 'مدیریت حسینیه', n.published_at || nowStr,
+          n.status === 'draft' ? 'draft' : 'published');
+      }
+    }
+    if (Array.isArray(c.ceremonies)) {
+      db.prepare('DELETE FROM ceremonies').run();
+      const ins = db.prepare(`INSERT INTO ceremonies(title,description,type,date,time,location,recurring,status)
+        VALUES(?,?,?,?,?,?,?,?)`);
+      for (const x of c.ceremonies) {
+        if (!x || !x.title) continue;
+        ins.run(String(x.title), x.description || '', x.type || 'عزاداری', x.date || '', x.time || '',
+          x.location || '', x.recurring ? 1 : 0, x.status === 'inactive' ? 'inactive' : 'active');
+      }
+    }
+    if (Array.isArray(c.gallery)) {
+      db.prepare('DELETE FROM gallery').run();
+      const ins = db.prepare(`INSERT INTO gallery(title,description,type,file_path,video_url,sort_order)
+        VALUES(?,?,?,?,?,?)`);
+      c.gallery.forEach((g, i) => {
+        if (!g || (!g.file_path && !g.video_url)) return;
+        ins.run(g.title || '', g.description || '', String(g.type || 'image').trim(),
+          g.file_path || '', g.video_url || '', i + 1);
+      });
+    }
+    if (Array.isArray(c.donations)) {
+      db.prepare('DELETE FROM donations').run();
+      const ins = db.prepare(`INSERT INTO donations(title,description,account_info,payment_methods,active,sort_order)
+        VALUES(?,?,?,?,1,?)`);
+      c.donations.forEach((d, i) => {
+        if (!d || !d.title) return;
+        const pm = typeof d.payment_methods === 'string' ? d.payment_methods : JSON.stringify(d.payment_methods || []);
+        ins.run(String(d.title), d.description || '', d.account_info || '', pm, i + 1);
+      });
+    }
+    db.exec('COMMIT');
+    res.json({ ok: true });
+  } catch (e) {
+    try { db.exec('ROLLBACK'); } catch (_) {}
+    res.status(500).json({ error: 'ذخیره محتوا انجام نشد' });
+  }
+});
+
 /* ---------------- Me ---------------- */
 router.get('/me', (req, res) => {
   const a = db.prepare('SELECT id,username,full_name,must_change FROM admins WHERE id=?').get(req.session.adminId);
