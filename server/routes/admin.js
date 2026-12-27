@@ -7,6 +7,7 @@ const multer = require('multer');
 const bcrypt = require('bcryptjs');
 const { db, slugify, setSetting } = require('../db');
 const { requireAuth } = require('../middleware/auth');
+const { schedulePublish } = require('../publish');
 
 const UPLOAD_DIR = path.join(__dirname, '..', '..', 'public', 'uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
@@ -81,6 +82,7 @@ function syncContentFile() {
         .map(d => { let pm = d.payment_methods; try { pm = JSON.parse(pm || '[]'); } catch (e) {} return { ...d, payment_methods: pm, qr_image: mirrorUpload(d.qr_image) }; })
     };
     fs.writeFileSync(CONTENT_FILE, JSON.stringify(content, null, 2) + '\n', 'utf8');
+    schedulePublish();
   } catch (e) { /* never break an admin request because of the sync copy */ }
 }
 router.use((req, res, next) => {
