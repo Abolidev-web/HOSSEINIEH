@@ -3,6 +3,7 @@
 # The public fonts in public/fonts are committed to the repo, so the
 # optional @fontsource packages are not needed at runtime.
 FROM node:22-alpine
+RUN apk add --no-cache git
 
 WORKDIR /app
 
