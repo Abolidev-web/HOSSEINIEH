@@ -235,13 +235,15 @@ function seed() {
         date: c.date || '',
         time: c.time || '',
         location: c.location || '',
-        recurring: c.recurring ? 1 : 0
+        recurring: c.recurring ? 1 : 0,
+        image: c.image || '',
+        status: c.status || 'active'
       });
     }
   }
-  const cerIns = db.prepare(`INSERT INTO ceremonies(title, description, type, date, time, location, recurring, status)
-    VALUES(?, ?, ?, ?, ?, ?, ?, 'active')`);
-  cerRows.forEach(c => cerIns.run(c.title, c.description, c.type, c.date, c.time, c.location, c.recurring));
+  const cerIns = db.prepare(`INSERT INTO ceremonies(title, description, type, date, time, location, recurring, image, status)
+    VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)`);
+  cerRows.forEach(c => cerIns.run(c.title, c.description, c.type, c.date, c.time, c.location, c.recurring, c.image || '', c.status === 'inactive' ? 'inactive' : 'active'));
 
   // Sample gallery
   const galRows = [
@@ -254,17 +256,18 @@ function seed() {
   if (siteContent && Array.isArray(siteContent.gallery) && siteContent.gallery.length) {
     galRows.length = 0;
     for (const g of siteContent.gallery) {
-      if (!g || !g.file_path) continue;
+      if (!g || (!g.file_path && !g.video_url)) continue;
       galRows.push({
         title: g.title || '',
         description: g.description || '',
         type: String(g.type || 'image').trim(),
-        file_path: g.file_path
+        file_path: g.file_path || '',
+        video_url: g.video_url || ''
       });
     }
   }
-  const galIns = db.prepare(`INSERT INTO gallery(title, description, type, file_path, sort_order) VALUES(?, ?, ?, ?, ?)`);;
-  galRows.forEach((g, i) => galIns.run(g.title, g.description, g.type.trim(), g.file_path, i + 1));
+  const galIns = db.prepare(`INSERT INTO gallery(title, description, type, file_path, video_url, sort_order) VALUES(?, ?, ?, ?, ?, ?)`);;
+  galRows.forEach((g, i) => galIns.run(g.title, g.description, g.type.trim(), g.file_path || '', g.video_url || '', i + 1));
 
   // Sample donations
   const donRows = [
@@ -278,13 +281,14 @@ function seed() {
         title: String(d.title),
         description: d.description || '',
         account_info: d.account_info || '',
+        qr_image: d.qr_image || '',
         payment_methods: typeof d.payment_methods === 'string' ? d.payment_methods : JSON.stringify(d.payment_methods || []),
         sort_order: i + 1
       });
     });
   }
-  const donIns = db.prepare(`INSERT INTO donations(title, description, account_info, payment_methods, active, sort_order) VALUES(?, ?, ?, ?, 1, ?)`);
-  donRows.forEach(d => donIns.run(d.title, d.description, d.account_info, d.payment_methods, d.sort_order));
+  const donIns = db.prepare(`INSERT INTO donations(title, description, account_info, payment_methods, qr_image, active, sort_order) VALUES(?, ?, ?, ?, ?, 1, ?)`);
+  donRows.forEach(d => donIns.run(d.title, d.description, d.account_info, d.payment_methods, d.qr_image || '', d.sort_order));
 }
 
 /* ------------------------------- Init ------------------------------- */
