@@ -21,18 +21,6 @@
     <div class="article-card reveal" style="padding:28px 22px">
       <span class="eyebrow">تاریخچه حسینیه</span>
       <h2 class="section-title">از سال <%= pd(settings.founding_year || '۱۳۲۰') %> در کنار اهالی سادات سیوجان</h2>
-      <div class="about-text">
-        <% paras(settings.about_history).forEach(function(p) { %>
-          <p><%= p %></p>
-        <% }); %>
-      </div>
-      <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-      <span class="eyebrow">رسالت ما</span>
-      <div class="about-text" style="margin-top:10px">
-        <% paras(settings.about_mission).forEach(function(p) { %>
-          <p><%= p %></p>
-        <% }); %>
-      </div>
     </div>
 
     <aside class="article-card reveal reveal-delay-1" style="padding:26px 22px" aria-labelledby="timelineTitle">
@@ -42,10 +30,6 @@
         <div class="timeline-item">
           <div class="timeline-year"><%= pd(settings.founding_year || '۱۳۲۰') %></div>
           <p>تأسیس و بنای اولیهٔ حسینیه به همت خیران و اهالی متدین سادات سیوجان.</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-year">دهه‌های بعد</div>
-          <p>بازسازی، گسترش فضای شبستان و شکل‌گیری برنامه‌های ثابت هفتگی و مناسبتی.</p>
         </div>
         <div class="timeline-item">
           <div class="timeline-year">امروز</div>
