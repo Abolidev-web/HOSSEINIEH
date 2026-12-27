@@ -70,6 +70,7 @@ function syncContentFile() {
   try {
     const settings = {};
     for (const r of db.prepare('SELECT key, value FROM settings').all()) settings[r.key] = r.value;
+    delete settings.contact_rubika; // removed from the site
     const content = {
       settings,
       news: db.prepare('SELECT title,summary,body,image,category,author,published_at,status FROM news ORDER BY id').all()

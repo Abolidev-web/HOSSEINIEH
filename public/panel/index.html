@@ -152,8 +152,6 @@
         <input class="input ltr" id="sPhone" type="text" dir="ltr" inputmode="tel">
         <label for="sEitaa">لینک ایتا</label>
         <input class="input ltr" id="sEitaa" type="text" dir="ltr">
-        <label for="sRubika">لینک روبیکا</label>
-        <input class="input ltr" id="sRubika" type="text" dir="ltr">
         <label for="sAddress">نشانی</label>
         <input class="input" id="sAddress" type="text">
         <label for="sLocation">مکان (نوار بالای سایت)</label>
@@ -281,7 +279,6 @@
     var s = CONTENT.settings;
     $('sPhone').value = s.contact_phone || '';
     $('sEitaa').value = s.contact_eitaa || '';
-    $('sRubika').value = s.contact_rubika || '';
     $('sAddress').value = s.contact_address || '';
     $('sLocation').value = s.location || '';
   }
@@ -290,7 +287,6 @@
   function collectSettings() {
     CONTENT.settings.contact_phone = $('sPhone').value.trim();
     CONTENT.settings.contact_eitaa = $('sEitaa').value.trim();
-    CONTENT.settings.contact_rubika = $('sRubika').value.trim();
     CONTENT.settings.contact_address = $('sAddress').value.trim();
     CONTENT.settings.location = $('sLocation').value.trim();
   }

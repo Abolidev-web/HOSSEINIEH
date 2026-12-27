@@ -10,7 +10,7 @@ router.get('/api/site', (req, res) => {
   for (const r of s) o[r.key] = r.value;
   res.json({
     site_name: o.site_name, location: o.location, founding_year: o.founding_year,
-    contact_phone: o.contact_phone, contact_eitaa: o.contact_eitaa, contact_rubika: o.contact_rubika,
+    contact_phone: o.contact_phone, contact_eitaa: o.contact_eitaa,
     contact_address: o.contact_address, contact_map_url: o.contact_map_url
   });
 });

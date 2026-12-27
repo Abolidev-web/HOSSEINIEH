@@ -41,7 +41,6 @@
           <h3>شبکه‌های اجتماعی</h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
             <% if (settings.contact_eitaa) { %><a class="social-chip" style="color:var(--emerald-800);border-color:var(--line);background:var(--emerald-50)" href="<%= settings.contact_eitaa %>" target="_blank" rel="noopener">ایتا</a><% } %>
-            <% if (settings.contact_rubika) { %><a class="social-chip" style="color:var(--emerald-800);border-color:var(--line);background:var(--emerald-50)" href="<%= settings.contact_rubika %>" target="_blank" rel="noopener">روبیکا</a><% } %>
           </div>
         </div>
       </div>
@@ -63,12 +62,6 @@
           <a class="btn btn-primary" style="flex:1" href="<%= settings.contact_eitaa %>" target="_blank" rel="noopener">
             <svg width="15" height="15" aria-hidden="true"><use href="#i-send"/></svg>
             ایتا
-          </a>
-        <% } %>
-        <% if (settings.contact_rubika) { %>
-          <a class="btn btn-primary" style="flex:1" href="<%= settings.contact_rubika %>" target="_blank" rel="noopener">
-            <svg width="15" height="15" aria-hidden="true"><use href="#i-send"/></svg>
-            روبیکا
           </a>
         <% } %>
       </div>
