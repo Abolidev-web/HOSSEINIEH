@@ -184,7 +184,7 @@ button { cursor: pointer; }
 
 .header-actions { display: inline-flex; align-items: center; gap: 10px; }
 .admin-link {
-  display: none;
+  display: inline-flex;
   align-items: center;
   gap: 7px;
   padding: 9px 15px;
@@ -887,6 +887,8 @@ textarea.input { min-height: 130px; resize: vertical; line-height: 1.9; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 640px) {
+  .admin-link-text { display: none; }
+  .admin-link { padding: 9px 12px; }
   .brand-logo { width: 48px; height: 48px; }
   .brand-name { font-size: .98rem; }
 }
