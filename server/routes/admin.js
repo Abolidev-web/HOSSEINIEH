@@ -49,6 +49,35 @@ function uniqueSlug(title) {
 
 router.use(requireAuth);
 
+// Keep site-content.json (the file the GitHub Pages build seeds from) in
+// sync with edits made in the live preview panel, so announcements written
+// on the phone can be published to the public site by committing that file.
+const CONTENT_FILE = path.join(__dirname, '..', '..', 'site-content.json');
+function syncContentFile() {
+  try {
+    const settings = {};
+    for (const k of ['contact_phone', 'contact_eitaa', 'contact_rubika', 'contact_address', 'location']) {
+      const row = db.prepare('SELECT value FROM settings WHERE key=?').get(k);
+      if (row) settings[k] = row.value;
+    }
+    const content = {
+      settings,
+      news: db.prepare('SELECT title,summary,body,image,category,author,published_at,status FROM news ORDER BY id').all(),
+      ceremonies: db.prepare('SELECT title,description,type,date,time,location,recurring FROM ceremonies ORDER BY id').all(),
+      gallery: db.prepare('SELECT title,description,type,file_path,sort_order FROM gallery ORDER BY sort_order,id').all(),
+      donations: db.prepare('SELECT title,description,account_info,payment_methods,sort_order FROM donations ORDER BY sort_order,id').all()
+        .map(d => { let pm = d.payment_methods; try { pm = JSON.parse(pm || '[]'); } catch (e) {} return { ...d, payment_methods: pm }; })
+    };
+    fs.writeFileSync(CONTENT_FILE, JSON.stringify(content, null, 2) + '\n', 'utf8');
+  } catch (e) { /* never break an admin request because of the sync copy */ }
+}
+router.use((req, res, next) => {
+  res.on('finish', () => {
+    if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method) && res.statusCode < 300) syncContentFile();
+  });
+  next();
+});
+
 /* ---------------- Me ---------------- */
 router.get('/me', (req, res) => {
   const a = db.prepare('SELECT id,username,full_name,must_change FROM admins WHERE id=?').get(req.session.adminId);
