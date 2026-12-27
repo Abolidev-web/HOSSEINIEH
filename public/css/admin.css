@@ -301,3 +301,40 @@ textarea.input { resize: vertical; line-height: 1.9; }
   .panel-card, .entity-form { padding: 16px; }
   .stats-grid { gap: 10px; }
 }
+
+/* ---------- Laptop layout on phones: sidebar always beside content ---------- */
+@media (max-width: 1023px) {
+  .admin-shell { grid-template-columns: 168px minmax(0, 1fr); }
+  .admin-sidebar {
+    position: sticky; top: 0; align-self: start;
+    width: auto; height: 100dvh; overflow-y: auto;
+    transform: none !important; box-shadow: none;
+    padding: 14px 10px; gap: 12px;
+  }
+  [dir='rtl'] .admin-sidebar { transform: none !important; }
+  .side-overlay { display: none !important; }
+  .side-toggle { display: none !important; }
+  .side-brand { gap: 8px; padding: 2px 2px 10px; }
+  .side-brand img { width: 40px; height: 40px; }
+  .side-brand strong { font-size: .88rem; line-height: 1.5; }
+  .side-brand span { font-size: .66rem; line-height: 1.5; }
+  .side-nav a { padding: 10px; font-size: .82rem; min-height: 40px; border-radius: 10px; }
+  .side-foot .btn { min-height: 42px; font-size: .85rem; padding-inline: 8px; }
+  .admin-main { padding: 12px 10px 32px; }
+  .admin-topbar { padding: 10px 12px; margin-bottom: 12px; }
+  .admin-topbar h1 { font-size: 1.05rem; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .panel-card, .entity-form { padding: 18px 14px; }
+}
+@media (max-width: 640px) {
+  .admin-shell { grid-template-columns: 150px minmax(0, 1fr); }
+  .form-grid { grid-template-columns: 1fr; }
+  .panel-card, .entity-form { padding: 14px 12px; }
+  .admin-main { padding: 10px 8px 28px; }
+}
+@media (max-width: 400px) {
+  .admin-shell { grid-template-columns: 124px minmax(0, 1fr); }
+  .side-brand span { display: none; }
+  .side-brand img { width: 34px; height: 34px; }
+  .side-nav a { font-size: .76rem; padding: 9px 8px; }
+}
