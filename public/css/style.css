@@ -658,6 +658,15 @@ textarea.input { min-height: 130px; resize: vertical; line-height: 1.9; }
 /* ---------- About ---------- */
 .about-layout { display: grid; gap: 22px; }
 .about-text p { margin: 0 0 16px; color: #3c5046; line-height: 2; }
+/* Location map + old photos (About / Contact) */
+.map-wrap { aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--emerald-50); }
+.map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+.map-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.old-photos-grid { display: grid; gap: 16px; }
+.old-photo { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: calc(var(--radius) + 6px); padding: 10px; box-shadow: var(--shadow-sm); }
+.old-photo img { width: 100%; height: auto; display: block; border-radius: 10px; filter: sepia(.5) saturate(.78) contrast(.97) brightness(1.02); }
+.old-photo figcaption { padding: 10px 4px 2px; color: var(--muted); font-size: .9rem; text-align: center; }
+@media (min-width: 700px) { .old-photos-grid { grid-template-columns: repeat(2, 1fr); } }
 .values-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, 1fr); }
 .value-icon { font-size: 1.5rem; }
 .timeline { display: grid; gap: 0; }

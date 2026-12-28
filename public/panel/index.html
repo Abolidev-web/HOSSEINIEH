@@ -156,6 +156,10 @@
         <input class="input" id="sAddress" type="text">
         <label for="sLocation">مکان (نوار بالای سایت)</label>
         <input class="input" id="sLocation" type="text">
+        <label for="sMapUrl">لینک نقشه (گوگل‌مپ)</label>
+        <input class="input ltr" id="sMapUrl" type="text" dir="ltr">
+        <label for="sMapEmbed">لینک جاسازی نقشه</label>
+        <input class="input ltr" id="sMapEmbed" type="text" dir="ltr">
       </div>
     </div>
   </section>
@@ -296,6 +300,8 @@
     $('sEitaa').value = s.contact_eitaa || '';
     $('sAddress').value = s.contact_address || '';
     $('sLocation').value = s.location || '';
+    $('sMapUrl').value = s.contact_map_url || '';
+    $('sMapEmbed').value = s.contact_map_embed || '';
   }
   function renderAll() { renderNews(); renderCeremonies(); renderDonations(); renderGallery(); renderSettings(); }
 
@@ -304,6 +310,8 @@
     CONTENT.settings.contact_eitaa = $('sEitaa').value.trim();
     CONTENT.settings.contact_address = $('sAddress').value.trim();
     CONTENT.settings.location = $('sLocation').value.trim();
+    CONTENT.settings.contact_map_url = $('sMapUrl').value.trim();
+    CONTENT.settings.contact_map_embed = $('sMapEmbed').value.trim();
   }
 
   function serverSave() {
