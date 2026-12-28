@@ -1,3 +1,6 @@
+<%
+  const mapEmbedC = settings.contact_map_embed || 'https://www.google.com/maps?q=32.87111,58.96444&z=16&output=embed';
+%>
 <section class="page-hero pattern-overlay">
   <div class="container page-hero-inner">
     <nav class="breadcrumb" aria-label="مسیر صفحه">
@@ -96,3 +99,25 @@
     </div>
   </div>
 </section>
+
+<section class="section" style="padding-top:0" aria-labelledby="contactMapTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">موقعیت حسینیه</span>
+        <h2 class="section-title" id="contactMapTitle">حسینیه روی نقشه</h2>
+        <p class="section-desc"><%= settings.contact_address || '' %></p>
+      </div>
+    </div>
+    <div class="article-card reveal" style="padding:16px">
+      <div class="map-wrap">
+        <iframe src="<%= mapEmbedC %>" title="نقشه موقعیت حسینیه حضرت موسی بن جعفر (ع) در سادات سیوجان" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="map-actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=32.87111%2C58.96444" target="_blank" rel="noopener"><svg width="15" height="15" aria-hidden="true"><use href="#i-pin"/></svg> مسیریابی با گوگل‌مپ</a>
+          <a class="btn btn-outline" href="https://neshan.org/maps/@32.87111,58.96444,16z" target="_blank" rel="noopener"><svg width="15" height="15" aria-hidden="true"><use href="#i-pin"/></svg> مشاهده در نقشه نشان</a>
+      </div>
+    </div>
+  </div>
+</section>
+

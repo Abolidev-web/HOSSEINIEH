@@ -5,6 +5,7 @@
   function paras(text) {
     return String(text || '').split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
   }
+  const mapEmbed = settings.contact_map_embed || 'https://www.google.com/maps?q=32.87111,58.96444&z=16&output=embed';
 %>
 <section class="page-hero pattern-overlay">
   <div class="container page-hero-inner">
@@ -21,6 +22,9 @@
     <div class="article-card reveal" style="padding:28px 22px">
       <span class="eyebrow">تاریخچه حسینیه</span>
       <h2 class="section-title">از سال <%= pd(settings.founding_year || '۱۳۲۰') %> در کنار اهالی سادات سیوجان</h2>
+      <div class="about-text" style="margin-top:14px">
+        <% paras(settings.about_history || '').forEach(function(p){ %><p><%= p %></p><% }); %>
+      </div>
     </div>
 
     <aside class="article-card reveal reveal-delay-1" style="padding:26px 22px" aria-labelledby="timelineTitle">
@@ -41,6 +45,49 @@
         <a class="btn btn-outline btn-block" href="/gallery">تماشای گالری تصاویر</a>
       </div>
     </aside>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="oldPhotosTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">تصاویر قدیمی</span>
+        <h2 class="section-title" id="oldPhotosTitle">حسینیه در گذر سال‌ها</h2>
+        <p class="section-desc">حسینیه از سال ۱۳۲۰ با همت اهالی سادات سیوجان پابرجاست؛ نمایی از حسینیه و مجالس آن در سال‌های گذشته.</p>
+      </div>
+    </div>
+    <div class="old-photos-grid">
+      <figure class="old-photo reveal">
+        <img src="/assets/images/real/gallery-real-5.jpg" alt="نمای بیرونی حسینیه و اجتماع عزاداران" width="1100" height="618" loading="lazy">
+        <figcaption>نمای بیرونی حسینیه و اجتماع عزاداران در یکی از مراسم</figcaption>
+      </figure>
+      <figure class="old-photo reveal reveal-delay-1">
+        <img src="/assets/images/real/gallery-real-3.jpg" alt="اجتماع مردم داخل حسینیه در جشن عید غدیر" width="1100" height="506" loading="lazy">
+        <figcaption>اجتماع مردم داخل حسینیه در یکی از جشن‌های عید غدیر</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0" aria-labelledby="locationTitle">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">نشانی و موقعیت</span>
+        <h2 class="section-title" id="locationTitle">حسینیه روی نقشه</h2>
+        <p class="section-desc"><%= settings.contact_address || '' %></p>
+      </div>
+    </div>
+    <div class="article-card reveal" style="padding:16px">
+      <div class="map-wrap">
+        <iframe src="<%= mapEmbed %>" title="نقشه موقعیت حسینیه حضرت موسی بن جعفر (ع) در سادات سیوجان" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="map-actions">
+        <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&destination=32.87111%2C58.96444" target="_blank" rel="noopener"><svg width="15" height="15" aria-hidden="true"><use href="#i-pin"/></svg> مسیریابی با گوگل‌مپ</a>
+          <a class="btn btn-outline" href="https://neshan.org/maps/@32.87111,58.96444,16z" target="_blank" rel="noopener"><svg width="15" height="15" aria-hidden="true"><use href="#i-pin"/></svg> مشاهده در نقشه نشان</a>
+      </div>
+    </div>
   </div>
 </section>
 
