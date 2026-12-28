@@ -68,6 +68,10 @@ async function savePage(urlPath, outFile) {
     fs.copyFileSync(panelIndex, path.join(DIST, 'admin', 'index.html'));
   }
 
+  // Content snapshot at the site root: the panel at /admin/ (and /panel/)
+  // loads it from the same origin to enter, instead of the GitHub API.
+  fs.copyFileSync(path.join(ROOT, 'site-content.json'), path.join(DIST, 'site-content.json'));
+
   // CSS files reference assets with absolute paths (/fonts/...); rewrite them
   // under the Pages sub-path so fonts/backgrounds resolve on the project site.
   for (const file of fs.readdirSync(path.join(DIST, 'css'))) {

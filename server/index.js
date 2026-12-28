@@ -74,6 +74,12 @@ app.use(express.urlencoded({ extended: true, limit: '6mb' }));
 // Static assets
 app.use(express.static(path.join(__dirname, '..', 'public'), { maxAge: '7d', etag: true }));
 
+// The phone panel reads the current content snapshot from the same origin,
+// so entering the panel never depends on the (rate-limited) GitHub API.
+app.get('/site-content.json', (req, res) => {
+  res.sendFile(path.join(__dirname, '..', 'site-content.json'), { headers: { 'Cache-Control': 'no-cache' } });
+});
+
 // 404 helper for use inside routes
 app.use((req, res, next) => {
   res.notFound = (msg = 'صفحه مورد نظر یافت نشد.') => renderError(res, 404, msg);

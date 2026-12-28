@@ -215,24 +215,39 @@
     el.className = 'msg ' + (ok ? 'ok' : 'err');
   }
 
+  function applyContent(data, sha) {
+    SHA = sha || '';
+    CONTENT = data || {};
+    CONTENT.settings = CONTENT.settings || {};
+    ['news', 'ceremonies', 'donations', 'gallery'].forEach(function (k) {
+      if (!Array.isArray(CONTENT[k])) CONTENT[k] = [];
+    });
+    renderAll();
+    $('loginCard').classList.add('hidden');
+    $('app').classList.remove('hidden');
+    $('savebar').classList.remove('hidden');
+    $('logoutBtn').classList.remove('hidden');
+  }
   function loadContent() {
     return api(contentsUrl() + '?ref=' + BRANCH).then(function (res) {
       if (res.status === 401 || res.status === 403) throw new Error('token');
       if (!res.ok) throw new Error('http ' + res.status);
       return res.json();
     }).then(function (json) {
-      SHA = json.sha;
-      CONTENT = JSON.parse(b64decode(json.content));
-      CONTENT.settings = CONTENT.settings || {};
-      ['news', 'ceremonies', 'donations', 'gallery'].forEach(function (k) {
-        if (!Array.isArray(CONTENT[k])) CONTENT[k] = [];
-      });
-      renderAll();
-      $('loginCard').classList.add('hidden');
-      $('app').classList.remove('hidden');
-      $('savebar').classList.remove('hidden');
-      $('logoutBtn').classList.remove('hidden');
+      applyContent(JSON.parse(b64decode(json.content)), json.sha);
     });
+  }
+  // Preferred entry path: read the snapshot served with the site itself.
+  // The GitHub Contents API rate-limits unauthenticated IPs (60/hour; mobile
+  // carriers share IPs), which used to block panel entry with a correct
+  // password. The API remains only as a fallback.
+  function loadContentFromSite() {
+    return fetch('../site-content.json?v=' + Date.now(), { credentials: 'same-origin' })
+      .then(function (res) { if (!res.ok) throw new Error('http ' + res.status); return res.json(); })
+      .then(function (json) { applyContent(json, ''); });
+  }
+  function loadForLogin() {
+    return loadContentFromSite().catch(function () { return loadContent(); });
   }
 
   function renderNews() {
@@ -309,6 +324,11 @@
   }
   function githubSave(btn, msg) {
     btn.disabled = true; msg.textContent = 'در حال ذخیره و انتشار...';
+    var ready = SHA ? Promise.resolve() : api(contentsUrl() + '?ref=' + BRANCH)
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (json) { if (json && json.sha) SHA = json.sha; })
+      .catch(function () {});
+    ready.then(function () {
     api(contentsUrl(), {
       method: 'PUT',
       body: JSON.stringify({
@@ -326,6 +346,7 @@
     }).catch(function () {
       btn.disabled = false;
       msg.textContent = 'ارتباط با گیت‌هاب برقرار نشد. اینترنت را بررسی کنید.';
+    });
     });
   }
   function save() {
@@ -427,15 +448,18 @@
         showMsg($('loginMsg'), 'نام کاربری یا رمز عبور اشتباه است.', false);
         return;
       }
-      return loadContent().then(function () {
+      return loadForLogin().then(function () {
         if (token) localStorage.setItem(TOKEN_KEY, token);
         else localStorage.removeItem(TOKEN_KEY);
         sessionStorage.setItem('hosseinieh_panel_unlocked', '1');
         $('loginBtn').disabled = false;
       }).catch(function (err) {
         $('loginBtn').disabled = false;
-        showMsg($('loginMsg'), 'ارتباط با گیت‌هاب برقرار نشد. اینترنت را بررسی کنید.', false);
+        showMsg($('loginMsg'), 'محتوای سایت بارگذاری نشد؛ چند لحظه دیگر دوباره دکمه ورود را بزنید.', false);
       });
+    }).catch(function () {
+      $('loginBtn').disabled = false;
+      showMsg($('loginMsg'), 'ورود انجام نشد؛ دوباره تلاش کنید.', false);
     });
   }
   $('loginBtn').addEventListener('click', doLogin);
